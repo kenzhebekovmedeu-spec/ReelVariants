@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+demo/
+exports/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3

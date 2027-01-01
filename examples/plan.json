@@ -1,0 +1,63 @@
+{
+  "source": "../demo/source.mp4",
+  "width": 360,
+  "height": 640,
+  "fps": 24,
+  "framing": "fit",
+  "variants": [
+    {
+      "name": "blue-first",
+      "hypothesis": "Start with the blue scene, then contrast with red.",
+      "segments": [
+        [
+          0,
+          2
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "name": "red-first",
+      "hypothesis": "Start with the red scene and finish on blue.",
+      "segments": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "contrast-first",
+      "hypothesis": "Open with the animated pattern before the color scenes.",
+      "segments": [
+        [
+          4,
+          6
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    }
+  ]
+}
