@@ -4,9 +4,10 @@
 
 The coding agent or creator chooses the excerpts and creative hypotheses; the included deterministic FFmpeg renderer validates the edit plan and produces separate MP4 drafts with a JSON report. The local renderer requires no API keys, subscriptions or GPU. Your chosen coding agent may have its own usage limits. No automatic posting.
 
-## What works in v0.4
+## What works in v0.5
 - Multiple deliberate edit sequences from a single local source video.
-- Vertical 9:16 export by default; fit or center-crop framing.
+- Vertical 9:16 full-height auto crop by default; stable border detection, bounded motion-focused crop, reviewed per-cut focus points, optional intentional fit or blurred-background fallback.
+- Localized reviewed caption cues with duplicate-caption safeguards (see [framing and caption workflow](reelvariants/references/framing-captions.md)).
 - Source audio preserved with each cut (or silent video when the source has no audio).
 - Dry-run validation of source, ranges, distinct sequences, and output settings.
 - Verification of output duration, resolution, FPS and audio-track presence.

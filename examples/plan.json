@@ -3,7 +3,7 @@
   "width": 360,
   "height": 640,
   "fps": 24,
-  "framing": "fit",
+  "framing": "auto",
   "variants": [
     {
       "name": "blue-first",

@@ -8,7 +8,7 @@ from pathlib import Path
 from reelvariants import number, probe
 from youtube_sources import DEFAULT_REGISTRY, resolve
 
-TEMPLATES = {"cold-open", "story", "reaction", "explanation", "result-first"}
+TEMPLATES = {"cold-open", "story", "reaction", "explanation", "result-first", "comedy", "game-fail", "clutch", "reveal"}
 
 def make_plan(data, source_path, duration, count=3, min_duration=12, max_duration=60):
     if not 1 <= count <= 12 or not 0.2 <= min_duration <= max_duration <= 180:
@@ -21,8 +21,18 @@ def make_plan(data, source_path, duration, count=3, min_duration=12, max_duratio
         a, b = number(row["start"], "start"), number(row["end"], "end")
         if a < 0 or b > duration + 0.001 or b <= a:
             raise ValueError(f"Candidate {i+1}: invalid timestamps.")
-        if not min_duration <= b-a <= max_duration:
-            continue
+        segments=row.get("segments",[[a,b]])
+        if not isinstance(segments,list) or not 1<=len(segments)<=20:
+            raise ValueError("Use 1 to 20 reviewed cuts per candidate.")
+        cuts=[]
+        for cut in segments:
+            if not isinstance(cut,list) or len(cut)!=2:raise ValueError("Each cut must be [start,end].")
+            start,end=number(cut[0],"cut start"),number(cut[1],"cut end")
+            if not a<=start<end<=b or end-start<.2:raise ValueError("Cuts must be within the reviewed interval.")
+            if any(max(start,x)<min(end,y) for x,y in cuts):raise ValueError("Do not repeat overlapping footage in one edit.")
+            cuts.append([start,end])
+        if not min_duration <= sum(y-x for x,y in cuts) <= max_duration:continue
+        row={**row,"segments":cuts}
         template = row["template"]
         if template not in TEMPLATES:
             raise ValueError(f"Candidate {i+1}: unknown template.")
@@ -41,6 +51,10 @@ def make_plan(data, source_path, duration, count=3, min_duration=12, max_duratio
         base = scores[0]*0.4 + scores[1]*0.3 + scores[2]*0.3
         replay_value = replay if replay is not None else 2.5
         score = base*0.9 + replay_value*0.1
+        if data.get("goal")=="funny" and isinstance(row.get("humor_evidence"),str) and row["humor_evidence"].strip():
+            humor=number(row.get("humor",0),"humor")
+            if not 0<=humor<=5:raise ValueError("Humor rating must be from 0 to 5.")
+            score=score*.85+humor*.15
         ranked.append((score, a, b, i, row))
     chosen = []
     for score, a, b, i, row in sorted(ranked, key=lambda x: (-x[0], x[1], x[3])):
@@ -53,11 +67,11 @@ def make_plan(data, source_path, duration, count=3, min_duration=12, max_duratio
     if not chosen:
         raise ValueError("No candidates meet the requested duration.")
     return {"source": str(source_path), "width": data.get("width", 1080), "height": data.get("height", 1920),
-            "fps": data.get("fps", 30), "framing": data.get("framing", "fit"),
+            "fps": data.get("fps", 30), "framing": data.get("framing", "auto"), "source_has_visible_captions":data.get("source_has_visible_captions"),
             "variants": [{"name": f"highlight-{n:02d}", "hypothesis": r["template"] + ": " + r["hypothesis"],
-                          "segments": [[a, min(b,duration)]],
+                          "segments": r["segments"],
                           "editorial_score": round(score,3), "evidence": r["evidence"],
-                          "replay": r.get("replay"), "replay_evidence": r.get("replay_evidence")}
+                          "replay": r.get("replay"), "replay_evidence": r.get("replay_evidence"), **({"focus":r["focus_points"]} if "focus_points" in r else {"focus":[r["focus"] for _ in r["segments"]]} if "focus" in r else {}), **({"captions":r["captions"]} if "captions" in r else {})}
                          for n,(score,a,b,i,r) in enumerate(chosen,1)]}
 
 def main(argv=None):
