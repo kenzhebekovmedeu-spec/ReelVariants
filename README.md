@@ -1,62 +1,70 @@
 # ReelVariants
 
-**One source video. Three genuinely different creative Reels.** ReelVariants is a local, open-source editing helper and Agent Skill for creators who want to turn their own recordings into complete short-form videos instead of manually selecting templates, reference clips and audio assets.
+**One recording. Multiple distinct edits. Choose an actual montage before rendering.**
 
-## What's new in v0.6
+ReelVariants is an open-source local editing toolkit and Agent Skill. Give it your own footage; the agent reviews the speech, proposes real rendered templates, follows your selection and assembles different short-form edits. It preserves narration, cuts filler, fills a vertical canvas and exports checked MP4s. No second paid service is required.
 
-Seven built-in original motion styles: **Expert Motion**, **Kinetic Motion**, **Paper Documentary**, **Premium Commercial**, **Dynamic Entertainment**, **Cinematic Storytelling**, and **Visual Explainer**. In addition to meaningful edits, the local renderer now supports:
+## v0.7 — Studio Collection 01: Paper Documentary
 
-- Original animated typography, editorial cards, geometric visual explainers and full-frame graphic inserts.
-- Style-specific color/lighting treatment, controlled cut-level punch-ins and a recommendation tool based on the type of footage.
-- Optional original, locally synthesized sound accents and quiet ambient bed; no soundtrack download.
-- Timestamped visual review and optional silence detection for candidate cuts. The agent must verify actual speech, context, and highlights.
-- Default 9:16 full-height auto crop, bounded motion-focused crop and reviewed focus points; a blurred-background fallback when important subjects cannot fit.
-- Reviewed localized caption cues with duplicate-caption safeguards. Source audio is preserved; added sound is optional.
-- Plan validation, verified MP4 resolution/duration/FPS/audio, separate exports and no overwriting.
+We rebuilt the visual path instead of calling basic color/ASS presets "templates." The first Studio collection contains three independently staged visual approaches:
 
-The agent reviews the source, decides which scenes and words matter and selects three suitable styles. The native renderer validates its structured plan and creates the actual videos. It requires Python and FFmpeg only, no API key, GPU or additional subscription. Your coding agent may have its own usage limits. The native implementation does not predict virality, autonomously understand dialogue without an agent/transcript, track faces continuously, generate photoreal 3D assets, or replace an entire production editor.
+| Archive Journey | Editorial Cutout | Field Dossier |
+| --- | --- | --- |
+| ![Original archive journey](reelvariants/assets/previews/paper-archive.jpg) | ![Original editorial cutout](reelvariants/assets/previews/paper-editorial.jpg) | ![Original field dossier](reelvariants/assets/previews/paper-dossier.jpg) |
+| [Watch actual MP4](reelvariants/assets/previews/paper-archive.mp4) | [Watch actual MP4](reelvariants/assets/previews/paper-editorial.mp4) | [Watch actual MP4](reelvariants/assets/previews/paper-dossier.mp4) |
+| Layered landscape, archival collage and independently moving planes/objects. | Bold magazine typography and striking photo cutouts. | Cartographic grids, evidence montage and route traces. |
+
+- **Choose before rendering:** local gallery with real MP4 previews and copyable template IDs; support for explicitly automatic selection.
+- **24 bundled original cutout assets** plus seven reusable scene arrangements, independent masks/layers, staggered motion, paper texture and transitions. Add original/authorized local artwork when the subject needs it; no external music or reference videos are fetched.
+- **Visual narration:** replace the talking head with real full-frame animated scenes timed to phrases, then return when appropriate. Original voice remains; optionally add quiet nonmusical paper rustles and accurate localized captions.
+- The agent determines the meaning, edit and asset choices. The renderer deterministically renders the authored scene plan; it does not automatically understand speech, generate photorealistic imagery, guarantee virality or recreate somebody else's editing video. The first Studio collection is historical/editorial; the other older basic layouts are not equivalent to Studio and still require bespoke high-end composition if requested.
+
+The preview art is original illustration, not archival evidence. See [artwork provenance](reelvariants/assets/ARTWORK.md).
 
 ## Install as a Codex skill
 
-Copy the entire `reelvariants/` directory (including SKILL.md, scripts and references) into your project's `.agents/skills/` or Codex personal skill directory. Other compatible agents can install it through their Agent Skills workflow.
+Copy the entire `reelvariants/` directory (including SKILL.md, scripts, references **and assets**) into your project's `.agents/skills/` or Codex personal skill directory. Other compatible agents may use their Agent Skills workflow.
 
-Attach or point the agent at your own local footage and ask:
+Attach your local source and invoke:
 
-> $reelvariants Make three different Reels, up to 60 seconds each, with relevant motion graphics. Keep the important parts of my speech, remove filler, and render the MP4s.
+> $reelvariants
 
-The agent uses the [style library](reelvariants/references/styles.md) and [plan format](reelvariants/references/plan.md), as well as [framing and captions](reelvariants/references/framing-captions.md). Final deliverables default to a dedicated Desktop/ReelVariants Exports folder. No social posting, paid generation, external reference download or upload is required.
+The skill analyzes the actual source, provides a gallery of rendered templates and waits for a choice. You can also explicitly select a template or ask for automatic selection. Choose an ID or tell the agent which illustration style you prefer; it plans the cuts and scenes, then renders the final MP4s into a dedicated Desktop/ReelVariants Exports folder.
+
+The default Studio workflow requires Python 3.10+, Pillow (lightweight local dependency), FFmpeg with libass/libx264, ffprobe and ordinary Unicode fonts (Arial/Georgia or DejaVu). `uv run --no-project --with pillow python ...` isolates the dependency if uv is installed. No API key, additional subscription, GPU, soundtrack download or external template file required. Your coding agent may have its own usage limits.
 
 ## CLI quick start
 
-Requirements: Python 3.10+, FFmpeg with libass and libx264, and ffprobe on PATH. No Python dependencies.
-
 ```sh
+python reelvariants/scripts/documentary_templates.py
+python reelvariants/scripts/documentary_templates.py --gallery my-template-gallery --category history --lang en
+python reelvariants/scripts/documentary_templates.py --assets
+
 python examples/make_demo.py
-python reelvariants/scripts/styles.py
-python reelvariants/scripts/styles.py --recommend talking-head
-python reelvariants/scripts/reelvariants.py examples/style-plan.json --out demo/style-exports --dry-run
-python reelvariants/scripts/reelvariants.py examples/style-plan.json --out demo/style-exports
+uv run --no-project --with pillow python reelvariants/scripts/documentary.py examples/documentary-plan.json --out demo/studio --dry-run
+uv run --no-project --with pillow python reelvariants/scripts/documentary.py examples/documentary-plan.json --out demo/studio --art-width 540
 ```
 
-The included example uses a synthetic video made locally, not anyone else's content. To work with your own footage, write a new plan in a dedicated folder and set the local `source` path, reviewed cut times, and editorial graphics. To inspect a long local source:
+Open `my-template-gallery/index.html`. The example uses synthetic silent footage, not anyone else's content. To make your own, write a plan with local source, reviewed cut times, actual spoken phrases and semantically relevant scenes. See the [Studio scene schema](reelvariants/references/documentary.md), [base plan format](reelvariants/references/plan.md), and [framing/captions](reelvariants/references/framing-captions.md). For long footage, inspect timestamped visual samples and candidate quiet gaps:
 
 ```sh
 python reelvariants/scripts/review.py my-video.mp4 --out my-review --count 36 --scan-silence
 ```
 
-Visual samples and quiet gaps are suggestions, not semantic editing decisions. Do not commit private footage, credentials, or exported content.
+Review actual speech instead of treating quiet gaps as automatic instructions. No duplicate captions. Output dimensions, duration, audio and decoder validity are checked; artistic judgment still requires inspecting and listening to the actual video.
 
-## Optional advanced source-link workflow
+### Basic and advanced legacy utilities
 
-Local footage is the primary workflow. Earlier optional [YouTube metadata and highlights](reelvariants/references/youtube.md), [source permissions](reelvariants/references/rights.md) and [managed import/cleanup](reelvariants/references/jobs.md) remain for explicit authorized use. No access-restriction bypass or protected music fetching. The managed cleanup can send only its verified temporary downloaded copy to Trash after approval, not user originals.
+The v0.6 renderer remains available for simple cuts, captions, basic style overlays, auto framing and optional local synthesized accents. These are utility overlays, not Studio animations. `python reelvariants/scripts/reelvariants.py PLAN --out NEW_FOLDER` (no Pillow needed for legacy cuts). The previous optional [YouTube metadata and highlights](reelvariants/references/youtube.md), [source permissions](reelvariants/references/rights.md) and [managed import/cleanup](reelvariants/references/jobs.md) remain for explicit authorized use only; local recordings are the primary workflow. No access-restriction bypass, automatic social posting, or protected music fetching. Managed cleanup sends only its own verified temporary downloaded copy to Trash after approval, never user originals.
 
-## Test
+## Test and regenerate previews
 
 ```sh
-python -m unittest discover -s tests -v
+uv run --no-project --with pillow python -m unittest discover -s tests -v
+uv run --no-project --with pillow python examples/make_documentary_previews.py --out demo/regenerated-previews
 ```
 
-Tests exercise invalid input, seven templates, audio mixing, silence detection, framing, subtitle guards, real FFmpeg renders and no-overwrite behavior using synthetic footage.
+Tests exercise plan validation and scene timing, independent compositing, asset IDs, caption guards, highlight/framing logic and real FFmpeg exports. Do not commit private footage, reference clips, credentials or your exports. See [quality constraints](CONSTRAINTS.md).
 
 Issues and focused pull requests are welcome. Please use footage you own or have permission to edit and publish.
 

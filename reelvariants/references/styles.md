@@ -1,4 +1,6 @@
-# Creative style library — v0.6
+# Basic overlay style library (legacy v0.6)
+
+These are utility color/typography/ASS layouts, not the v0.7 Studio templates. For a reference-led animated collage, choose a real preview from [Studio Collection 01](documentary.md) instead. Never silently substitute these for the selected montage.
 
 Seven original, portable profiles. Each includes a distinct color treatment, composition, motion language, cut-level framing variation and synthesized sound accents. They are editing tools, not filters that automatically make a clip viral. The agent reviews the source, decides where the styles support its content, and writes the plan. No third-party assets, fonts, music or paid AI models are bundled or required. System fonts vary by OS; inspect the actual result.
 

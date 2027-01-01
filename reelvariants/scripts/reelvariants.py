@@ -44,7 +44,7 @@ def probe(path):
             "fps": float(Fraction(video.get("avg_frame_rate") or "0/1")),
             "video_index": video["index"], "audio": any(s.get("codec_type") == "audio" for s in streams), "subtitle_tracks": [{"index":s["index"], "language":s.get("tags",{}).get("language")} for s in streams if s.get("codec_type")=="subtitle"]}
 
-def load_plan(path):
+def load_plan(path, allow_same_cuts=False):
     raw = json.loads(path.read_text(encoding="utf-8-sig"))
     if not isinstance(raw, dict):
         raise ValueError("Plan must be a JSON object.")
@@ -79,7 +79,7 @@ def load_plan(path):
                 raise ValueError(f"{name}: invalid interval {a}–{b} for {meta['duration']:.3f}s source.")
             cuts.append((a, min(b, meta["duration"])))
         sequence = tuple(cuts)
-        if sequence in sequences:
+        if sequence in sequences and not allow_same_cuts:
             raise ValueError(f"{name}: identical edit sequence; create a genuinely different edit.")
         duration = sum(b - a for a, b in cuts)
         if duration > 180:

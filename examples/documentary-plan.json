@@ -1,0 +1,184 @@
+{
+  "source": "../demo/source.mp4",
+  "width": 540,
+  "height": 960,
+  "fps": 24,
+  "framing": "crop",
+  "source_has_visible_captions": false,
+  "variants": [
+    {
+      "name": "paper-archive",
+      "hypothesis": "Use a different visual grammar on the same original synthetic source.",
+      "template": "paper-archive",
+      "segments": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "scenes": [
+        {
+          "kind": "artifact",
+          "start": 0,
+          "end": 2,
+          "objects": [
+            "clock"
+          ],
+          "headline": "A moment in time",
+          "eyebrow": "01 / TIME",
+          "transition": "cut"
+        },
+        {
+          "kind": "comparison",
+          "start": 2,
+          "end": 4,
+          "objects": [
+            "camera",
+            "eye"
+          ],
+          "headline": "Look closer",
+          "eyebrow": "02 / OBSERVATION",
+          "transition": "paper"
+        },
+        {
+          "kind": "evidence",
+          "start": 4,
+          "end": 6,
+          "objects": [
+            "book",
+            "bulb",
+            "papers"
+          ],
+          "headline": "A new idea",
+          "eyebrow": "03 / KNOWLEDGE",
+          "transition": "paper"
+        }
+      ],
+      "paper_sound": "none"
+    },
+    {
+      "name": "paper-editorial",
+      "hypothesis": "Use a different visual grammar on the same original synthetic source.",
+      "template": "paper-editorial",
+      "segments": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "scenes": [
+        {
+          "kind": "artifact",
+          "start": 0,
+          "end": 2,
+          "objects": [
+            "clock"
+          ],
+          "headline": "A moment in time",
+          "eyebrow": "01 / TIME",
+          "transition": "cut"
+        },
+        {
+          "kind": "comparison",
+          "start": 2,
+          "end": 4,
+          "objects": [
+            "camera",
+            "eye"
+          ],
+          "headline": "Look closer",
+          "eyebrow": "02 / OBSERVATION",
+          "transition": "paper"
+        },
+        {
+          "kind": "evidence",
+          "start": 4,
+          "end": 6,
+          "objects": [
+            "book",
+            "bulb",
+            "papers"
+          ],
+          "headline": "A new idea",
+          "eyebrow": "03 / KNOWLEDGE",
+          "transition": "paper"
+        }
+      ],
+      "paper_sound": "none"
+    },
+    {
+      "name": "paper-dossier",
+      "hypothesis": "Use a different visual grammar on the same original synthetic source.",
+      "template": "paper-dossier",
+      "segments": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "scenes": [
+        {
+          "kind": "artifact",
+          "start": 0,
+          "end": 2,
+          "objects": [
+            "clock"
+          ],
+          "headline": "A moment in time",
+          "eyebrow": "01 / TIME",
+          "transition": "cut"
+        },
+        {
+          "kind": "comparison",
+          "start": 2,
+          "end": 4,
+          "objects": [
+            "camera",
+            "eye"
+          ],
+          "headline": "Look closer",
+          "eyebrow": "02 / OBSERVATION",
+          "transition": "paper"
+        },
+        {
+          "kind": "evidence",
+          "start": 4,
+          "end": 6,
+          "objects": [
+            "book",
+            "bulb",
+            "papers"
+          ],
+          "headline": "A new idea",
+          "eyebrow": "03 / KNOWLEDGE",
+          "transition": "paper"
+        }
+      ],
+      "paper_sound": "none"
+    }
+  ]
+}
