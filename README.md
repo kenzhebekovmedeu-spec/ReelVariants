@@ -4,7 +4,7 @@
 
 The coding agent or creator chooses the excerpts and creative hypotheses; the included deterministic FFmpeg renderer validates the edit plan and produces separate MP4 drafts with a JSON report. The local renderer requires no API keys, subscriptions or GPU. Your chosen coding agent may have its own usage limits. No automatic posting.
 
-## What works in v0.3
+## What works in v0.4
 - Multiple deliberate edit sequences from a single local source video.
 - Vertical 9:16 export by default; fit or center-crop framing.
 - Source audio preserved with each cut (or silent video when the source has no audio).
@@ -19,6 +19,10 @@ It does **not** automatically predict viral moments, generate voiceovers or musi
 Paste a YouTube link into the agent. Public title and creator metadata can be read through YouTube oEmbed without an API key. Resolve it to the creator's authorized local original or official YouTube Studio export. Register it once; future runs can refer to the link. The local review script samples timestamped frames across the source; the agent reviews the actual footage and available captions, creates candidate clips with transparent hook/context/payoff ratings, and runs a deterministic ranker to produce up to three low-overlap short-form edits. A replay signal is optional, never fabricated.
 
 See [YouTube link and highlight workflow](reelvariants/references/youtube.md). For authorized YouTube downloads, the optional managed jobs workflow uses yt-dlp, keeps outputs in a separate desktop folder, and sends only its verified working copy to the Recycle Bin after approval. See [managed import and cleanup](reelvariants/references/jobs.md). It does not bypass access restrictions, download protected music, or promise views.
+
+## License checks and standing channel grants
+
+The optional rights checker inspects public license metadata without downloading media, using the YouTube Data API when configured or yt-dlp metadata otherwise. Verified channel-wide permissions can be stored locally with the evidence link and expiry. See [permission workflow](reelvariants/references/rights.md). Reuse and download permission are distinct; no universal authorization.
 
 ## Requirements
 Python 3.10+ and FFmpeg (including ffprobe and libx264) on PATH. No Python dependencies.

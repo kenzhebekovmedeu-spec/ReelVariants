@@ -14,6 +14,7 @@ from pathlib import Path
 
 from reelvariants import VIDEO_SUFFIXES, probe, run
 from youtube_sources import youtube_id
+from rights import check, DEFAULT_GRANTS
 
 DEFAULT_JOBS = Path.home() / ".reelvariants" / "jobs"
 DEFAULT_EXPORTS = Path.home() / "Desktop" / "ReelVariants Exports"
@@ -177,12 +178,20 @@ def main(argv=None):
     f=sp.add_parser("fetch"); f.add_argument("url"); f.add_argument("--authorized",action="store_true")
     f.add_argument("--audio",choices=["visual-only","original-speech"],default="visual-only")
     f.add_argument("--speech-confirmed",action="store_true")
+    f.add_argument("--use-saved-permissions",action="store_true")
+    f.add_argument("--permissions-registry",type=Path,default=DEFAULT_GRANTS)
     s=sp.add_parser("stage"); s.add_argument("file",type=Path)
     c=sp.add_parser("finish"); c.add_argument("id"); c.add_argument("--approved",action="store_true"); c.add_argument("--expected",type=int,default=3)
     args=p.parse_args(argv)
     try:
         if args.command=="fetch":
-            result=fetch(args.url,args.jobs_root,args.out_root,args.audio,args.authorized,args.speech_confirmed)
+            authorized=args.authorized
+            if args.use_saved_permissions:
+                decision=check(args.url,args.permissions_registry)
+                if not decision["download_preapproved_for_public_originals"]:
+                    raise ValueError(decision["message"])
+                authorized=True
+            result=fetch(args.url,args.jobs_root,args.out_root,args.audio,authorized,args.speech_confirmed)
         elif args.command=="stage":
             result=stage(args.file,args.jobs_root,args.out_root)
         else:
