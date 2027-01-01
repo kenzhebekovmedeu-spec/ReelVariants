@@ -16,7 +16,7 @@ python scripts/documentary_templates.py --gallery NEW_FOLDER --category history 
 python scripts/documentary_templates.py --assets
 ```
 
-The gallery is a local HTML index with the original shipped MP4s and matching posters. The template ID is copyable; it does not publish or send anything. The examples use original generated illustration assets, not another creator's video or audio. Gallery clips are deliberately silent.
+The gallery is a local HTML index with the original shipped MP4s, matching posters and a collapsible visual collection of all 24 cutouts. The template ID is copyable; it does not publish or send anything. The examples use original generated illustration assets, not another creator's video or audio. Gallery clips are deliberately silent.
 
 ## Asset library
 

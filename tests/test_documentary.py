@@ -83,6 +83,7 @@ class TestDocumentary(unittest.TestCase):
             for slug in dt.TEMPLATES:
                 self.assertTrue((out/(slug+".mp4")).stat().st_size>0)
                 self.assertTrue((out/(slug+".jpg")).stat().st_size>0)
+            self.assertEqual(len(list((out/"art").glob("*.png"))),24)
             with self.assertRaises(ValueError):dt.make_gallery(out,"history","ru")
 
 if __name__=="__main__":unittest.main()

@@ -14,7 +14,7 @@ We rebuilt the visual path instead of calling basic color/ASS presets "templates
 | [Watch actual MP4](reelvariants/assets/previews/paper-archive.mp4) | [Watch actual MP4](reelvariants/assets/previews/paper-editorial.mp4) | [Watch actual MP4](reelvariants/assets/previews/paper-dossier.mp4) |
 | Layered landscape, archival collage and independently moving planes/objects. | Bold magazine typography and striking photo cutouts. | Cartographic grids, evidence montage and route traces. |
 
-- **Choose before rendering:** local gallery with real MP4 previews and copyable template IDs; support for explicitly automatic selection.
+- **Choose before rendering:** local gallery with real MP4 previews, copyable template IDs and a visual asset catalog; support for explicitly automatic selection.
 - **24 bundled original cutout assets** plus seven reusable scene arrangements, independent masks/layers, staggered motion, paper texture and transitions. Add original/authorized local artwork when the subject needs it; no external music or reference videos are fetched.
 - **Visual narration:** replace the talking head with real full-frame animated scenes timed to phrases, then return when appropriate. Original voice remains; optionally add quiet nonmusical paper rustles and accurate localized captions.
 - The agent determines the meaning, edit and asset choices. The renderer deterministically renders the authored scene plan; it does not automatically understand speech, generate photorealistic imagery, guarantee virality or recreate somebody else's editing video. The first Studio collection is historical/editorial; the other older basic layouts are not equivalent to Studio and still require bespoke high-end composition if requested.
