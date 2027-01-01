@@ -6,7 +6,7 @@ description: Plan and render genuinely different short-form edits from a user's 
 # ReelVariants
 
 1. Read the user's brief. Locate the specifically requested source video. Ask for its intended audience and goal only if unclear.
-2. Review the actual footage (with available video inspection or transcript tools). Mark candidate excerpts using seconds from the beginning of the source. Do not fabricate dialogue or claim to have seen footage you did not inspect.
+2. For a YouTube link use the workflow in references/youtube.md to resolve an authorized source, review candidates, rank non-overlapping highlights and generate an edit plan. Otherwise review the actual footage (with available video inspection or transcript tools). Mark candidate excerpts using seconds from the beginning of the source. Do not fabricate dialogue or claim to have seen footage you did not inspect.
 3. Plan 2–3 meaningfully different stories. Each has a distinct opening, a coherent body and a satisfying payoff. Explain the hypothesis being tested. Source material, translations and edits must be authorized; do not disguise identical copies or promise algorithmic reach.
 4. Write a JSON plan in a dedicated project folder, following the format in `references/plan.md`. Use exact local timestamps. Keep user footage out of the skill installation/repository.
 5. Run the bundled `scripts/reelvariants.py` with the plan and a new output folder, using `--dry-run` first. It checks the source, timestamps, and duplicate sequences. Python 3.10+, ffmpeg and ffprobe must be on PATH.

@@ -2,9 +2,9 @@
 
 **One source video. Multiple meaningful short-form edits.** ReelVariants is a local, open-source editing helper and Agent Skill for creators who want to test different hooks and stories from footage they own.
 
-The coding agent or creator chooses the excerpts and creative hypotheses; the included deterministic FFmpeg renderer validates the edit plan and produces separate MP4 drafts with a JSON report. It requires no API keys, subscriptions, GPU or automatic posting.
+The coding agent or creator chooses the excerpts and creative hypotheses; the included deterministic FFmpeg renderer validates the edit plan and produces separate MP4 drafts with a JSON report. The local renderer requires no API keys, subscriptions or GPU. Your chosen coding agent may have its own usage limits. No automatic posting.
 
-## What works in v0.1
+## What works in v0.2
 - Multiple deliberate edit sequences from a single local source video.
 - Vertical 9:16 export by default; fit or center-crop framing.
 - Source audio preserved with each cut (or silent video when the source has no audio).
@@ -13,6 +13,12 @@ The coding agent or creator chooses the excerpts and creative hypotheses; the in
 - Originals untouched; no overwriting existing exports.
 
 It does **not** automatically predict viral moments, generate voiceovers or music, track subjects, verify creative originality, or guarantee platform reach. It does not try to disguise identical content. A human/agent must inspect the footage and select meaningful edit alternatives.
+
+## YouTube highlight workflow
+
+Paste a YouTube link into the agent. Public title and creator metadata can be read through YouTube oEmbed without an API key. Resolve it to the creator's authorized local original or official YouTube Studio export. Register it once; future runs can refer to the link. The local review script samples timestamped frames across the source; the agent reviews the actual footage and available captions, creates candidate clips with transparent hook/context/payoff ratings, and runs a deterministic ranker to produce up to three low-overlap short-form edits. A replay signal is optional, never fabricated.
+
+See [YouTube link and highlight workflow](reelvariants/references/youtube.md). This does not download arbitrary YouTube videos, bypass access restrictions, or promise views.
 
 ## Requirements
 Python 3.10+ and FFmpeg (including ffprobe and libx264) on PATH. No Python dependencies.

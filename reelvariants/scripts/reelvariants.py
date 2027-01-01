@@ -81,8 +81,8 @@ def load_plan(path):
         if duration > 180:
             raise ValueError(f"{name}: variant exceeds 180 seconds.")
         names.add(name.lower()); sequences.add(sequence)
-        plans.append({"name": name, "hypothesis": hypothesis.strip(), "segments": cuts, "duration": duration})
-    return source, meta, {"width": w, "height": h, "fps": fps, "framing": framing, "variants": plans}
+        plans.append({"name": name, "hypothesis": hypothesis.strip(), "segments": cuts, "duration": duration, **{k: item[k] for k in ("editorial_score","evidence","replay","replay_evidence") if k in item}})
+    return source, meta, {"width": w, "height": h, "fps": fps, "framing": framing, "variants": plans, "provenance": raw.get("provenance", {})}
 
 def render_one(source, meta, plan, variant, target):
     w, h, fps, framing = (plan[k] for k in ("width", "height", "fps", "framing"))
@@ -134,7 +134,7 @@ def main(argv=None):
             raise ValueError("Output already contains a target; choose a new folder.")
         with tempfile.TemporaryDirectory(prefix=".reelvariants-", dir=output) as temporary:
             temp = Path(temporary)
-            report = {"source": source.name, "source_info": meta, "settings": {k: plan[k] for k in ("width","height","fps","framing")}, "variants": []}
+            report = {"source": source.name, "source_info": meta, "settings": {k: plan[k] for k in ("width","height","fps","framing")}, "variants": [], "provenance": plan.get("provenance", {})}
             for variant in plan["variants"]:
                 file = variant["name"] + ".mp4"
                 print(f"Rendering: {file}", flush=True)
