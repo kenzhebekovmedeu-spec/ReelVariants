@@ -21,3 +21,7 @@ A UTF-8 JSON object. `source` is the path to one existing local video relative t
 - Source audio, if present, is cut with the video, not replaced. Otherwise outputs are silent. Avoid rearranging a continuous speech or music track into incoherent cuts; inspect the result. No music or other media is fetched.
 - Outputs never overwrite the originals or an existing output file. Use a new output folder for each batch.
 - Commands: `python scripts/reelvariants.py plan.json --out exports --dry-run` then rerun without `--dry-run`. Adjust the script path for your installation.
+
+## Creative style fields (v0.6)
+
+Add a named `style`, optional `style_intensity`, `graphics` and `sound_design` to a variant. See the complete [style library and JSON example](styles.md). The styled renderer expects 9:16. Unlike source-time speech caption cues, graphic cues are output/edit-relative. Plain existing plans remain valid; no extra audio is added unless requested in the plan.

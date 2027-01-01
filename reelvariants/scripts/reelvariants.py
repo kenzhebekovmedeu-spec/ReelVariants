@@ -13,6 +13,8 @@ from fractions import Fraction
 from pathlib import Path
 from framing import analysis as analyse_framing, filter_for
 from captions import read_caption_plan, write_ass
+from styles import read_style_plan, grade_filter, punch_filter, write_graphics
+from sound_design import make_soundscape
 
 VIDEO_SUFFIXES = {".mp4", ".mov", ".mkv", ".webm", ".m4v"}
 SAFE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
@@ -90,8 +92,13 @@ def load_plan(path):
                 if not isinstance(point,list) or len(point)!=2 or any(not 0<=number(x,"focus")<=1 for x in point):
                     raise ValueError("Focus points must be [x,y] in the range 0 to 1.")
         captions=read_caption_plan(item,meta,raw.get("source_has_visible_captions"))
+        style_spec=read_style_plan(item,duration)
+        if style_spec["style"] and w*16!=h*9:
+            raise ValueError("Creative style templates require a 9:16 canvas.")
+        if any(c["anchor"]=="full" for c in style_spec["graphics"]) and (raw.get("source_has_visible_captions") is not False or meta["subtitle_tracks"]):
+            raise ValueError("Confirm the actual source has no existing captions before using full-frame graphic inserts; use top/lower graphics otherwise.")
         names.add(name.lower()); sequences.add(sequence)
-        plans.append({"name": name, "hypothesis": hypothesis.strip(), "segments": cuts, "duration": duration, "focus":focus, "captions":captions, **{k: item[k] for k in ("editorial_score","evidence","replay","replay_evidence") if k in item}})
+        plans.append({"name": name, "hypothesis": hypothesis.strip(), "segments": cuts, "duration": duration, "focus":focus, "captions":captions, **style_spec, **{k: item[k] for k in ("editorial_score","evidence","replay","replay_evidence") if k in item}})
     return source, meta, {"width": w, "height": h, "fps": fps, "framing": framing, "variants": plans, "provenance": raw.get("provenance", {})}
 
 def render_one(source, meta, plan, variant, target):
@@ -99,14 +106,19 @@ def render_one(source, meta, plan, variant, target):
     command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-n", "-filter_complex_threads", "1"]
     filters, labels, reframe = [], [], []
     has_audio = meta["audio"]
+    style=variant.get("style")
+    intensity=variant.get("style_intensity",1.0)
+    sound_enabled=variant.get("sound_design","none")!="none"
     for i, (start, end) in enumerate(variant["segments"]):
         duration = end - start
+        punch=punch_filter(style,intensity,i,w,h) if framing!="fit" else ""
+        post_punch=(","+punch) if punch else ""
         command += ["-ss", f"{start:.6f}", "-t", f"{duration:.6f}", "-threads", "2", "-protocol_whitelist", "file,crypto,data", "-i", str(source)]
         if framing == "blur":
             filters.append(f"[{i}:{meta['video_index']}]setpts=PTS-STARTPTS,split=2[bg{i}][fg{i}]")
             filters.append(f"[bg{i}]scale={w}:{h}:force_original_aspect_ratio=increase:force_divisible_by=2,crop={w}:{h},gblur=sigma=20[blur{i}]")
             filters.append(f"[fg{i}]scale={w}:{h}:force_original_aspect_ratio=decrease:force_divisible_by=2[front{i}]")
-            filters.append(f"[blur{i}][front{i}]overlay=(W-w)/2:(H-h)/2,setsar=1,fps={fps},format=yuv420p[v{i}]")
+            filters.append(f"[blur{i}][front{i}]overlay=(W-w)/2:(H-h)/2{post_punch},setsar=1,fps={fps},format=yuv420p[v{i}]")
         elif framing == "fit":
             resize = f"scale={w}:{h}:force_original_aspect_ratio=decrease:force_divisible_by=2,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2"
         elif framing == "auto":
@@ -117,29 +129,52 @@ def render_one(source, meta, plan, variant, target):
         else:
             resize = f"scale={w}:{h}:force_original_aspect_ratio=increase:force_divisible_by=2,crop={w}:{h}"
         if framing != "blur":
-            filters.append(f"[{i}:{meta['video_index']}]setpts=PTS-STARTPTS,{resize},setsar=1,fps={fps},format=yuv420p[v{i}]")
+            filters.append(f"[{i}:{meta['video_index']}]setpts=PTS-STARTPTS,{resize}{post_punch},setsar=1,fps={fps},format=yuv420p[v{i}]")
         labels.append(f"[v{i}]")
         if has_audio:
             filters.append(f"[{i}:a:0]asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=duration={duration:.6f}[a{i}]")
             labels.append(f"[a{i}]")
     caption_spec=variant.get("captions", {"mode":"preserve"})
-    add_captions=caption_spec["mode"]=="add"
-    video_label="vbase" if add_captions else "v"
-    filters.append("".join(labels) + f"concat=n={len(variant['segments'])}:v=1:a={int(has_audio)}[{video_label}]" + ("[a]" if has_audio else ""))
-    if add_captions:
-        caption_path=target.parent/(variant["name"]+".ass")
+    post=[]
+    grade=grade_filter(style,intensity)
+    if grade: post.append(grade)
+    if variant.get("graphics"):
+        graphic_path=target.parent/(variant["name"]+"-graphics.ass")
+        write_graphics(graphic_path,variant,w,h)
+        post.append(f"ass=filename={graphic_path.name}")
+    if caption_spec["mode"]=="add":
+        caption_path=target.parent/(variant["name"]+"-captions.ass")
         write_ass(caption_path,caption_spec,variant["segments"],w,h)
-        filters.append(f"[vbase]ass=filename={caption_path.name}[v]")
+        post.append(f"ass=filename={caption_path.name}")
+    video_label="vbase" if post else "v"
+    filters.append("".join(labels) + f"concat=n={len(variant['segments'])}:v=1:a={int(has_audio)}[{video_label}]" + ("[a]" if has_audio else ""))
+    if post: filters.append("[vbase]"+",".join(post)+"[v]")
+    audio_label="a"
+    if sound_enabled:
+        sound_path=target.parent/(variant["name"]+"-sound.wav")
+        cut_times=[];offset=0.0
+        for start,end in variant["segments"]:
+            cut_times.append(offset);offset+=end-start
+        make_soundscape(sound_path,variant,variant["duration"],cut_times)
+        sound_index=len(variant["segments"])
+        command += ["-i",str(sound_path)]
+        filters.append(f"[{sound_index}:a:0]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,atrim=duration={variant['duration']:.6f}[sound]")
+        if has_audio:
+            filters.append("[a][sound]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[aout]")
+            audio_label="aout"
+        else: audio_label="sound"
     command += ["-filter_complex", ";".join(filters), "-map", "[v]"]
-    if has_audio:
-        command += ["-map", "[a]", "-c:a", "aac", "-b:a", "192k"]
+    if has_audio or sound_enabled:
+        command += ["-map", f"[{audio_label}]", "-c:a", "aac", "-b:a", "192k"]
     command += ["-c:v", "libx264", "-preset", "fast", "-crf", "19", "-threads", "2", "-movflags", "+faststart", "-map_metadata", "0", str(target)]
     run(command,cwd=target.parent)
     actual = probe(target)
     actual["reframe"]=reframe
+    actual["style"]=style
+    actual["sound_design"]=variant.get("sound_design","none")
     actual["caption_mode"]=caption_spec["mode"]
     actual["caption_language"]=caption_spec.get("language")
-    if (actual["width"], actual["height"]) != (w, h) or abs(actual["fps"] - fps) > 0.1 or abs(actual["duration"] - variant["duration"]) > max(0.15, len(variant["segments"])/fps+0.05) or actual["audio"] != has_audio:
+    if (actual["width"], actual["height"]) != (w, h) or abs(actual["fps"] - fps) > 0.1 or abs(actual["duration"] - variant["duration"]) > max(0.15, len(variant["segments"])/fps+0.05) or actual["audio"] != (has_audio or sound_enabled):
         raise ValueError(f"Verification failed for {variant['name']}: {actual}")
     return actual
 

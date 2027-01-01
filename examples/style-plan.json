@@ -1,0 +1,17 @@
+{
+  "source":"../demo/source.mp4",
+  "width":270,
+  "height":480,
+  "fps":24,
+  "framing":"crop",
+  "source_has_visible_captions":false,
+  "variants":[
+    {"name":"kinetic-motion","hypothesis":"Fast title and deliberate cut","segments":[[0,2],[4,6]],"style":"kinetic-motion","sound_design":"sfx","graphics":[{"start":0.1,"end":1.7,"headline":"One idea","detail":"A kinetic introduction"},{"start":2,"end":3.8,"headline":"Show the point","detail":"A visual change","anchor":"full"}]},
+    {"name":"paper-documentary","hypothesis":"History-style layered graphic","segments":[[2,4],[0,2]],"style":"paper-documentary","sound_design":"bed","graphics":[{"start":0.1,"end":1.8,"headline":"The background","detail":"A short illustrated explanation","anchor":"full"},{"start":2.1,"end":3.8,"headline":"What changed","detail":"A layered paper card"}]},
+    {"name":"premium-commercial","hypothesis":"Product-like reveal","segments":[[4,6],[2,4]],"style":"premium-commercial","graphics":[{"start":0.3,"end":1.8,"headline":"The reveal","detail":"Clean editorial framing"},{"start":2.1,"end":3.8,"headline":"The detail","detail":"A restrained visual","anchor":"full"}]},
+    {"name":"dynamic-entertainment","hypothesis":"An energetic setup and payoff","segments":[[0,2],[2,4]],"style":"dynamic-entertainment","sound_design":"sfx","graphics":[{"start":0.1,"end":1.8,"headline":"Wait for it","detail":"Build anticipation"},{"start":2,"end":3.8,"headline":"The payoff","detail":"A punchy graphic","anchor":"full"}]},
+    {"name":"cinematic-storytelling","hypothesis":"A slower story arc","segments":[[2,4],[4,6]],"style":"cinematic-storytelling","graphics":[{"start":0.1,"end":1.8,"headline":"A beginning","detail":"A quiet editorial title"},{"start":2.1,"end":3.8,"headline":"A new chapter","detail":"The change","anchor":"full"}]},
+    {"name":"visual-explainer","hypothesis":"Show a visual explanation first","segments":[[4,6],[0,2]],"style":"visual-explainer","sound_design":"sfx","graphics":[{"start":0.2,"end":1.8,"headline":"The process","detail":"Three connected ideas","anchor":"full","points":["First step","Second step","Third step"]},{"start":2.1,"end":3.8,"headline":"The conclusion","detail":"Clear, useful context"}]},
+    {"name":"expert-motion","hypothesis":"A focused opening and educational card","segments":[[1,3],[4,6]],"style":"expert-motion","sound_design":"bed","graphics":[{"start":0.2,"end":1.8,"headline":"The takeaway","detail":"Expert-led content"},{"start":2.1,"end":3.8,"headline":"Make it clear","detail":"A short visual explanation","anchor":"full"}]}
+  ]
+}
