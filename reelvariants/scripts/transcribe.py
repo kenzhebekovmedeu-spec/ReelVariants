@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 import sys
 import tempfile
+import wave
 
 from reelvariants import probe, run
 from speech_moments import normalize_words
@@ -37,7 +38,16 @@ def transcribe(source, model="base", language="auto", threads=2):
         run(["ffmpeg","-v","error","-nostdin","-n","-threads","2","-protocol_whitelist","file,crypto,data",
              "-i",str(source),"-map","0:a:0","-vn","-ac","1","-ar","16000","-c:a","pcm_s16le",str(wav)])
         engine=WhisperModel(model,device="cpu",compute_type="int8",cpu_threads=threads,num_workers=1)
-        segments,info=engine.transcribe(str(wav),language=None if language=="auto" else language,
+        # FFmpeg already decoded a mono 16k PCM WAV; pass samples directly.
+        # Avoid an extra PyAV decode and version-specific wrapper arguments.
+        import numpy as np
+        with wave.open(str(wav),"rb") as f:
+            if (f.getnchannels(),f.getsampwidth(),f.getframerate())!=(1,2,16000):
+                raise ValueError("Unexpected speech WAV format.")
+            if f.getnframes()>16000*10800:
+                raise ValueError("Split recordings longer than three hours before local transcription.")
+            pcm=np.frombuffer(f.readframes(f.getnframes()),dtype="<i2").astype(np.float32)/32768.0
+        segments,info=engine.transcribe(pcm,language=None if language=="auto" else language,
                                         word_timestamps=True,beam_size=1,vad_filter=True)
         result=collect_words(segments,info,meta["duration"])
     result["source_duration"]=meta["duration"]
