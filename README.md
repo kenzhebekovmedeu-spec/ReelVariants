@@ -4,6 +4,20 @@
 
 ReelVariants is an open-source local editing toolkit and Agent Skill. Give it your own footage or an authorized source link; the agent reviews the speech, proposes real rendered templates, follows your selection and assembles different short-form edits. It preserves narration, cuts filler, fills a vertical canvas and exports checked MP4s. No second paid service is required.
 
+## v0.9 - Expert Motion + editorial review
+
+| Expert Motion / Interface |
+| --- |
+| ![Original digital motion preview](reelvariants/assets/previews/expert-interface.jpg) |
+| [Watch actual MP4](reelvariants/assets/previews/expert-interface.mp4) |
+
+- Fourth ready Studio template: six original portrait-native scenes (interactive-style search, connected steps, comparison, verified count-up, funnel and dimensional device with an animated outcome).
+- Select it alongside the three existing Paper Documentary templates, or mix both families in a batch. Same local renderer, no additional subscription or GPU.
+- Review-only multilingual repeat/restart/adjacent-retake candidates are included in the speech analysis report. Keep intentional emphasis and preserve context; nothing is automatically deleted.
+- Inspired by [Herk Edit Kit](https://github.com/nateherkai/herk-edit-kit) editorial and visual-beat workflows. The draft horizontal card catalog is not bundled or falsely advertised as finished portrait templates.
+
+Read the [Expert Motion guide](reelvariants/references/expert-motion.md) for the scene vocabulary and editorial review.
+
 ## v0.8 — Smart Clipping
 
 - **Link or local source:** one managed entry point for registered local sources, authorized YouTube downloads and direct HTTPS video files. Approved exports remain separate and cleanup still requires approval.
@@ -27,7 +41,7 @@ We rebuilt the visual path instead of calling basic color/ASS presets "templates
 - **Choose before rendering:** local gallery with real MP4 previews, copyable template IDs and a visual asset catalog; support for explicitly automatic selection.
 - **24 bundled original cutout assets** plus seven reusable scene arrangements, independent masks/layers, staggered motion, paper texture and transitions. Add original/authorized local artwork when the subject needs it; no external music or reference videos are fetched.
 - **Visual narration:** replace the talking head with real full-frame animated scenes timed to phrases, then return when appropriate. Original voice remains; optionally add quiet nonmusical paper rustles and accurate localized captions.
-- The agent determines the meaning, edit and asset choices. The renderer deterministically renders the authored scene plan; it does not automatically understand speech, generate photorealistic imagery, guarantee virality or recreate somebody else's editing video. The first Studio collection is historical/editorial; the other older basic layouts are not equivalent to Studio and still require bespoke high-end composition if requested.
+- The agent determines the meaning, edit and asset choices. The renderer deterministically renders the authored scene plan; it does not automatically understand speech, generate photorealistic imagery, guarantee virality or recreate somebody else's editing video. The first Studio collection is historical/editorial. Expert Motion adds a modern second family; the remaining older basic layouts are not equivalent to Studio and still require bespoke composition.
 
 The preview art is original illustration, not archival evidence. See [artwork provenance](reelvariants/assets/ARTWORK.md).
 
@@ -72,6 +86,7 @@ The v0.6 renderer remains available for simple cuts, captions, basic style overl
 ```sh
 uv run --no-project --with pillow python -m unittest discover -s tests -v
 uv run --no-project --with pillow python examples/make_documentary_previews.py --out demo/regenerated-previews
+uv run --no-project --with pillow python examples/make_expert_preview.py --out demo/regenerated-previews
 ```
 
 Tests exercise plan validation and scene timing, independent compositing, asset IDs, caption guards, highlight/framing logic and real FFmpeg exports. Do not commit private footage, reference clips, credentials or your exports. See [quality constraints](CONSTRAINTS.md).

@@ -16,6 +16,7 @@ from array import array
 import reelvariants as rv
 from captions import write_ass
 from documentary_templates import TEMPLATES, load_assets, validate_scenes, finite
+from expert_templates import ID as EXPERT_ID, validate as validate_expert
 
 def read_plan(path):
     # Keep the existing trim/crop/caption validation; duplicate narration cuts are
@@ -30,11 +31,12 @@ def read_plan(path):
     fingerprints=set()
     for v,item in zip(plan["variants"],raw["variants"]):
         template=item.get("template")
-        if template not in TEMPLATES:
-            raise ValueError("Choose an actual documentary template ID from documentary_templates.py.")
+        if template not in TEMPLATES and template!=EXPERT_ID:
+            raise ValueError("Choose an actual Studio template ID from documentary_templates.py.")
         if v.get("style") or v.get("graphics") or v.get("sound_design")!="none":
             raise ValueError("Do not combine legacy ASS cards/style/sound with documentary scenes.")
-        scenes=validate_scenes(item.get("scenes"),v["duration"],assets,plan["fps"])
+        scenes=(validate_expert(item.get("scenes"),v["duration"],plan["fps"],assets) if template==EXPERT_ID
+                else validate_scenes(item.get("scenes"),v["duration"],assets,plan["fps"]))
         fingerprint=json.dumps([v["segments"],template,scenes],sort_keys=True)
         if fingerprint in fingerprints:
             raise ValueError("Duplicate montage. Choose different templates or shot compositions.")
@@ -42,6 +44,7 @@ def read_plan(path):
         gain=finite(item.get("voice_gain_db",0),"voice_gain_db")
         if not -12<=gain<=12:raise ValueError("voice_gain_db must be between -12 and +12.")
         audio=item.get("paper_sound","none")
+        if template==EXPERT_ID and audio!="none":raise ValueError("Expert scenes support original narration only, no paper rustles.")
         if audio not in ("none","paper"):
             raise ValueError("paper_sound must be none or paper (original nonmusical rustle).")
         v.update(template=template,scenes=scenes,voice_gain_db=gain,paper_sound=audio)
@@ -93,7 +96,10 @@ def render_variant(source,meta,plan,v,assets,target,art_width,base_cache=None):
     for i,sc in enumerate(v["scenes"]):
         file=temp/f'{v["name"]}-scene-{i:02}.mp4'
         print(f'  {v["name"]}: animated scene {i+1}/{len(v["scenes"])} ({sc["kind"]})',flush=True)
-        render_scene(file,v["template"],sc,assets,art_width,fps)
+        if v["template"]==EXPERT_ID:
+            from expert_motion import render_scene as render_expert
+            render_expert(file,sc,art_width,fps,assets)
+        else:render_scene(file,v["template"],sc,assets,art_width,fps)
         clip=rv.probe(file)
         if abs(clip["duration"]-(sc["end_frame"]-sc["start_frame"])/fps)>.05:
             raise ValueError("Scene render duration mismatch.")
@@ -161,7 +167,7 @@ def main(argv=None):
         if any((output/name).exists() for name in targets):raise ValueError("Choose a new output folder. No overwrite.")
         with tempfile.TemporaryDirectory(prefix=".rv-documentary-",dir=output) as temp:
             temp=Path(temp)
-            report={"source":source.name,"source_info":meta,"engine":"paper-motion","variants":[]}
+            report={"source":source.name,"source_info":meta,"engine":"studio-motion" if any(v["template"]==EXPERT_ID for v in plan["variants"]) else "paper-motion","variants":[]}
             cache={}
             for v in plan["variants"]:
                 filename=v["name"]+".mp4"
@@ -170,7 +176,7 @@ def main(argv=None):
                 report["variants"].append({**v,"file":filename,"actual":actual})
             (temp/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf8")
             for n in targets:os.link(temp/n,output/n)
-        print(f"Verified {len(plan['variants'])} finished documentary edits in {output}")
+        print(f"Verified {len(plan['variants'])} finished Studio edits in {output}")
         return 0
     except (OSError,ValueError,KeyError,TypeError,ZeroDivisionError,subprocess.SubprocessError) as e:
         print(f"ReelVariants: {e}",file=sys.stderr);return 2

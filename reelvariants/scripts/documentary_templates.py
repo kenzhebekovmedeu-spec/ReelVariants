@@ -69,10 +69,11 @@ ID = re.compile(r"^[a-z][a-z0-9-]{0,47}$")
 
 def catalog():
     rows = []
-    for slug, spec in TEMPLATES.items():
+    from expert_templates import ID as expert_id, SPEC as expert_spec, KINDS as expert_kinds
+    for slug, spec in {**TEMPLATES,expert_id:expert_spec}.items():
         preview = ROOT / "assets" / "previews" / (slug + ".mp4")
         poster = preview.with_suffix(".jpg")
-        rows.append({"id": slug, **spec, "preview": str(preview) if preview.is_file() else None,
+        rows.append({"id": slug, "collection":"Expert Motion" if slug==expert_id else "Paper Documentary", "scene_kinds":list(expert_kinds) if slug==expert_id else list(SCENES), **spec, "preview": str(preview) if preview.is_file() else None,
                      "poster": str(poster) if poster.is_file() else None, "ready": preview.is_file() and poster.is_file()})
     return rows
 
@@ -179,7 +180,7 @@ def make_gallery(folder, category=None, lang="en"):
             shutil.copyfile(row[key], folder / Path(row[key]).name)
         title = row["ru" if ru else "title"]
         desc = row["ru_description" if ru else "description"]
-        cards.append(f'<article><video controls playsinline preload="metadata" poster="{Path(row["poster"]).name}" src="{Path(row["preview"]).name}"></video><section><p class="eyebrow">PAPER DOCUMENTARY / {len(cards)+1:02}</p><h2>{html.escape(title)}</h2><p>{html.escape(desc)}</p><button data-id="{row["id"]}">{html.escape(row["id"])}</button></section></article>')
+        cards.append(f'<article><video controls playsinline preload="metadata" poster="{Path(row["poster"]).name}" src="{Path(row["preview"]).name}"></video><section><p class="eyebrow">{html.escape(row["collection"].upper())} / {len(cards)+1:02}</p><h2>{html.escape(title)}</h2><p>{html.escape(desc)}</p><button data-id="{row["id"]}">{html.escape(row["id"])}</button></section></article>')
     heading = "Выбери стиль монтажа" if ru else "Choose your edit"
     subtitle = "Реальные демо движка. Нажми на идентификатор, чтобы скопировать его в чат." if ru else "Actual engine previews. Click a template ID to copy it into your agent chat."
     art_dir=folder/"art";art_dir.mkdir()
@@ -193,7 +194,7 @@ def make_gallery(folder, category=None, lang="en"):
     page = f"""<!doctype html><html lang="{lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ReelVariants — {heading}</title>
 <style>*,*:before,*:after{{box-sizing:border-box}}body{{background:#171a1a;color:#f0ece2;font:16px system-ui;margin:0;padding:36px;max-width:1300px;margin:auto}}h1{{font:54px Georgia,serif;letter-spacing:-2px;margin:18px 0}}.eyebrow{{font:12px system-ui;letter-spacing:2px;color:#c59d70}}main{{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;margin-top:32px}}article{{background:#252a29;border:1px solid #464c48;border-radius:9px;overflow:hidden}}video{{width:100%;background:#141716;aspect-ratio:9/16;object-fit:contain;max-height:550px}}section{{padding:20px}}h2{{font:29px Georgia,serif;margin:8px 0}}p{{line-height:1.5;color:#e0dbd0}}button{{background:#d9bd97;color:#171a1a;border:0;padding:12px;cursor:pointer;border-radius:4px;font:14px monospace}}button:focus-visible{{outline:3px solid white}}@media(max-width:600px){{body{{padding:20px}}h1{{font-size:39px}}}}</style>
 <style>details{{margin-top:35px;padding:20px;background:#252a29;border:1px solid #464c48;border-radius:9px}}summary{{cursor:pointer;font-weight:600}}.assets{{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin-top:16px}}figure{{margin:0;padding:9px;background:#ddceb5;color:#1b191c;border-radius:5px;text-align:center}}figure img{{width:100%;height:130px;object-fit:contain}}figcaption{{font:13px monospace;overflow-wrap:anywhere}}</style>
-<header><p class="eyebrow">REELVARIANTS / STUDIO COLLECTION 01</p><h1>{heading}</h1><p>{subtitle}</p></header><main>{''.join(cards)}</main><details><summary>{assets_heading}</summary><p>{assets_note}</p><div class="assets">{''.join(art_cards)}</div></details>
+<header><p class="eyebrow">REELVARIANTS / STUDIO COLLECTIONS</p><h1>{heading}</h1><p>{subtitle}</p></header><main>{''.join(cards)}</main><details><summary>{assets_heading}</summary><p>{assets_note}</p><div class="assets">{''.join(art_cards)}</div></details>
 <script>for(const b of document.querySelectorAll('button'))b.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(b.dataset.id);b.textContent='✓ '+b.dataset.id}}catch(e){{b.textContent=b.dataset.id;}}}});</script></html>"""
     (folder/"index.html").write_text(page,encoding="utf8")
     return folder/"index.html"

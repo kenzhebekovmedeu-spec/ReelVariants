@@ -414,7 +414,9 @@ class Cinema:
         return img.convert("RGB")
 
 def render_scene(path, template, scene, assets, width, fps):
-    comp=Cinema(template,scene,assets,width)
+    encode_composition(path,Cinema(template,scene,assets,width),scene,fps)
+
+def encode_composition(path,comp,scene,fps):
     frames=scene["end_frame"]-scene["start_frame"];duration=frames/fps
     command=["ffmpeg","-hide_banner","-loglevel","error","-nostdin","-n",
              "-f","rawvideo","-pix_fmt","rgb24","-s",f"{comp.w}x{comp.h}","-framerate",str(fps),"-i","-",
