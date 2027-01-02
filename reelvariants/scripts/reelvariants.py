@@ -12,6 +12,7 @@ import tempfile
 from fractions import Fraction
 from pathlib import Path
 from framing import analysis as analyse_framing, filter_for
+from smart_framing import smart_shots, shot_filter
 from captions import read_caption_plan, write_ass
 from styles import read_style_plan, grade_filter, punch_filter, write_graphics
 from sound_design import make_soundscape
@@ -40,7 +41,9 @@ def probe(path):
     duration = float(video.get("duration") or data["format"].get("duration") or 0)
     if not math.isfinite(duration) or duration <= 0:
         raise ValueError(f"Unknown video duration: {path.name}")
-    return {"duration": duration, "width": video["width"], "height": video["height"],
+    rotation = next((s.get("rotation",0) for s in video.get("side_data_list",[]) if "rotation" in s),0)
+    dw,dh = (video["height"],video["width"]) if abs(rotation) % 180 == 90 else (video["width"],video["height"])
+    return {"duration": duration, "width": video["width"], "height": video["height"], "display_width":dw,"display_height":dh,
             "fps": float(Fraction(video.get("avg_frame_rate") or "0/1")),
             "video_index": video["index"], "audio": any(s.get("codec_type") == "audio" for s in streams), "subtitle_tracks": [{"index":s["index"], "language":s.get("tags",{}).get("language")} for s in streams if s.get("codec_type")=="subtitle"]}
 
@@ -56,8 +59,8 @@ def load_plan(path, allow_same_cuts=False):
     if any(type(x) is not int for x in (w, h, fps)) or not (2 <= w <= 2160 and 2 <= h <= 3840 and w % 2 == h % 2 == 0) or fps not in {24, 25, 30, 50, 60}:
         raise ValueError("Use even dimensions up to 2160x3840 and FPS 24/25/30/50/60.")
     framing = raw.get("framing", "auto")
-    if framing not in {"fit", "crop", "auto", "blur"}:
-        raise ValueError("framing must be auto, crop, blur or fit.")
+    if framing not in {"fit", "crop", "auto", "blur", "smart"}:
+        raise ValueError("framing must be auto, smart, crop, blur or fit.")
     versions = raw["variants"]
     if not isinstance(versions, list) or not 1 <= len(versions) <= 12:
         raise ValueError("Provide 1 to 12 variants.")
@@ -99,7 +102,7 @@ def load_plan(path, allow_same_cuts=False):
             raise ValueError("Confirm the actual source has no existing captions before using full-frame graphic inserts; use top/lower graphics otherwise.")
         names.add(name.lower()); sequences.add(sequence)
         plans.append({"name": name, "hypothesis": hypothesis.strip(), "segments": cuts, "duration": duration, "focus":focus, "captions":captions, **style_spec, **{k: item[k] for k in ("editorial_score","evidence","replay","replay_evidence") if k in item}})
-    return source, meta, {"width": w, "height": h, "fps": fps, "framing": framing, "variants": plans, "provenance": raw.get("provenance", {})}
+    return source, meta, {"width": w, "height": h, "fps": fps, "framing": framing, "source_has_visible_captions": raw.get("source_has_visible_captions"), "variants": plans, "provenance": raw.get("provenance", {})}
 
 def render_one(source, meta, plan, variant, target):
     w, h, fps, framing = (plan[k] for k in ("width", "height", "fps", "framing"))
@@ -114,7 +117,29 @@ def render_one(source, meta, plan, variant, target):
         punch=punch_filter(style,intensity,i,w,h) if framing!="fit" else ""
         post_punch=(","+punch) if punch else ""
         command += ["-ss", f"{start:.6f}", "-t", f"{duration:.6f}", "-threads", "2", "-protocol_whitelist", "file,crypto,data", "-i", str(source)]
-        if framing == "blur":
+        if framing == "smart":
+            hint=variant["focus"][i] if variant.get("focus") else None
+            if plan.get("source_has_visible_captions") is True:
+                shots=[{"start":0.,"end":duration,"layout":"blur","method":"preserve-visible-captions",
+                        "region":[0,0,1,1],"focus_x":.5,"focus_y":.5}]
+            else:
+                shots=smart_shots(source,meta,start,end,w,h,hint)
+            if len(shots)>1:
+                inputs=[f"s{i}_{j}" for j in range(len(shots))]
+                filters.append(f"[{i}:{meta['video_index']}]split={len(shots)}"+"".join(f"[{x}]" for x in inputs))
+            else: inputs=[f"{i}:{meta['video_index']}"]
+            shot_labels=[]
+            for j,(label,shot) in enumerate(zip(inputs,shots)):
+                target_label=f"shot{i}_{j}"
+                filters.extend(shot_filter(label,target_label,shot,w,h))
+                shot_labels.append(f"[{target_label}]")
+                reframe.append({**shot,"source_start":round(start+shot["start"],6),"source_end":round(start+shot["end"],6)})
+            if len(shot_labels)>1:
+                filters.append("".join(shot_labels)+f"concat=n={len(shots)}:v=1:a=0[smart{i}]")
+                joined=f"[smart{i}]"
+            else: joined=shot_labels[0]
+            filters.append(f"{joined}fps={fps},tpad=stop_mode=clone:stop_duration=0.25,trim=duration={duration:.6f}{post_punch},setsar=1,format=yuv420p[v{i}]")
+        elif framing == "blur":
             filters.append(f"[{i}:{meta['video_index']}]setpts=PTS-STARTPTS,split=2[bg{i}][fg{i}]")
             filters.append(f"[bg{i}]scale={w}:{h}:force_original_aspect_ratio=increase:force_divisible_by=2,crop={w}:{h},gblur=sigma=20[blur{i}]")
             filters.append(f"[fg{i}]scale={w}:{h}:force_original_aspect_ratio=decrease:force_divisible_by=2[front{i}]")
@@ -128,7 +153,7 @@ def render_one(source, meta, plan, variant, target):
             resize=filter_for(w,h,info)
         else:
             resize = f"scale={w}:{h}:force_original_aspect_ratio=increase:force_divisible_by=2,crop={w}:{h}"
-        if framing != "blur":
+        if framing not in {"blur","smart"}:
             filters.append(f"[{i}:{meta['video_index']}]setpts=PTS-STARTPTS,{resize}{post_punch},setsar=1,fps={fps},format=yuv420p[v{i}]")
         labels.append(f"[v{i}]")
         if has_audio:
