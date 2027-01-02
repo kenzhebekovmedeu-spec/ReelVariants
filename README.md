@@ -4,6 +4,21 @@
 
 ReelVariants is an open-source local editing toolkit and Agent Skill. Give it your own footage or an authorized source link; the agent reviews the speech, proposes real rendered templates, follows your selection and assembles different short-form edits. It preserves narration, cuts filler, fills a vertical canvas and exports checked MP4s. No second paid service is required.
 
+## v0.13 - Voiceover-first Lucid Motion, typography and color
+
+**One voice recording, a complete visual reel.** Lucid Voice Motion is the audio-only default in the Agent Skill. It builds meaningful visual scenes across the entire narration from reviewed local word timestamps, original icons and dimensional cards, actual speech waveform and edit timeline, with active-word highlighting. The coding agent authors the semantic plan; the renderer refuses gaps, fake unreviewed transcripts and duplicated variants. Seven native scene kinds plus optional already-rendered silent vertical animation inserts. No source video, paid plugin, or mandatory soundtrack required.
+
+| Lucid Voice Motion |
+| --- |
+| ![Lucid real cover](reelvariants/assets/previews/covers/lucid-voice.jpg) |
+| [Watch the audio-only demo (original synthetic Russian narration)](reelvariants/assets/previews/lucid-voice.mp4) |
+
+- Five open-font families, ten licensed static weights, with verified Russian and Kazakh glyphs. Same bundled fonts work across Pillow scenes and local libass captions, no OS font install.
+- Six adjustable SDR grades plus Original, applied to source footage **before** graphics/subtitles, with manual brightness, warmth and saturation controls. The old default remains an unchanged source unless an explicit grade is selected; choose after inspecting the footage.
+- Six complete selectable montage styles and 25 separate motion inserts (31 real-frame covers).
+
+[Voiceover workflow](reelvariants/references/voiceover.md) · [Typography and color](reelvariants/references/looks.md) · [Font specimens](reelvariants/assets/fonts/specimen.jpg)
+
 ## v0.12 - Kinetic Pulse
 
 A fifth complete Studio montage style: original, punchy typography, independently projected 3D objects/rings, moving depth planes, contrasting visual sequences and animated faceted shards, with three color palettes. Five native scene types run locally on the same Pillow/FFmpeg engine; a sixth type accepts an already rendered, checked silent portrait motion insert (including a customized scene from the optional 3D library). Narration remains separate, and the agent authors meaningful, phrase-timed scenes from the actual source rather than automatically applying one filter.

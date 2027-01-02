@@ -1,6 +1,6 @@
 # Optional 3D Motion Library
 
-Use this when the user explicitly wants 3D motion, camera motion, animated interfaces, transitions or visual effects. It is an additional resource library, not a replacement for the five complete Studio montage templates.
+Use this when the user explicitly wants 3D motion, camera motion, animated interfaces, transitions or visual effects. It is an additional resource library, not a replacement for the six complete Studio montage templates.
 
 ## Install once
 
@@ -31,6 +31,6 @@ In the installed folder, after replacing demo copy with verified source content:
 node render.mjs glass-shard-title-portrait --out scene.mp4 --fps 24 --scale 0.5 --start 0 --duration 4
 ```
 
-Chromium/Edge, Node with WebSocket support, FFmpeg and ffprobe on PATH. Pass --browser with executable path when needed. Native resolution uses --scale 1. The local renderer seeks the actual deterministic timeline, encodes a silent MP4, checks resolution, duration and decoder validity. Run one scene at a time on weak hardware. Use 540x960 proof renders before Full HD. Do not stretch landscape footage; reframe real 3D camera/layout to 9:16, use verified portrait alternatives, or intentional designed insert. For full montage, cut around the actual words and preserve source narration. Kinetic Pulse accepts an already rendered and checked silent 9:16 `motion_insert` in its Studio plan; see [scene schema](kinetic-motion.md). Test every modified scene's opening, motion, landing, exit, safe text and actual audio alignment. Do not present fictional demo metrics as real. If actual source has existing subtitles, preserve them.
+Chromium/Edge, Node with WebSocket support, FFmpeg and ffprobe on PATH. Pass --browser with executable path when needed. Native resolution uses --scale 1. The local renderer seeks the actual deterministic timeline, encodes a silent MP4, checks resolution, duration and decoder validity. Run one scene at a time on weak hardware. Use 540x960 proof renders before Full HD. Do not stretch landscape footage; reframe real 3D camera/layout to 9:16, use verified portrait alternatives, or intentional designed insert. For full montage, cut around the actual words and preserve source narration. Kinetic Pulse accepts an already rendered and checked silent 9:16 `motion_insert` in its Studio plan; see [scene schema](kinetic-motion.md). Lucid Voice Motion also accepts a checked, silent portrait insert and overlays the source speech’s timed captions. Test every modified scene's opening, motion, landing, exit, safe text and actual audio alignment. Do not present fictional demo metrics as real. If actual source has existing subtitles, preserve them.
 
 Sources: [official HyperFrames registry](https://github.com/heygen-com/hyperframes/tree/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry). Upstream Apache-2.0 license and third-party notices retained. Runtime packages/assets are retrieved separately under their respective licenses; only the source, adaptations and proof frames are bundled. No private/reference footage appears.

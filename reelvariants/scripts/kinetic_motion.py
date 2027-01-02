@@ -77,7 +77,6 @@ class Pulse:
         """Fit to real glyph widths, mask the actual letters, never arbitrary crop."""
         if not txt or reveal<=0:return
         d=ImageDraw.Draw(im);fill=fill or self.white
-        if not txt.isascii() and face=="condensed":face="bold"
         while size>=16:
             f=font(face,max(8,self.q(size)));rows=[]
             for para in str(txt).splitlines():

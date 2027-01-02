@@ -1,6 +1,7 @@
 """Validate and map agent-reviewed source-time captions without duplicating existing text."""
 import math
 import re
+from typography import CAPTION_FAMILIES
 
 LANG=re.compile(r"^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,3}$")
 
@@ -15,6 +16,8 @@ def read_caption_plan(item,source_meta,source_has_visible):
     language=spec.get("language")
     if not isinstance(language,str) or not LANG.fullmatch(language):
         raise ValueError("Set caption language, e.g. en, ru, kk, es, pt-BR.")
+    font_style=spec.get("font","clean")
+    if font_style not in CAPTION_FAMILIES:raise ValueError("Caption font must be clean, impact, editorial or neutral.")
     cues=spec.get("cues")
     if not isinstance(cues,list) or not 1<=len(cues)<=5000:
         raise ValueError("Use actual reviewed source-time caption cues.")
@@ -25,7 +28,7 @@ def read_caption_plan(item,source_meta,source_has_visible):
         if type(a) not in (int,float) or type(b) not in (int,float) or not math.isfinite(a) or not math.isfinite(b) or not 0<=a<b<=source_meta["duration"]+.01 or not isinstance(text,str) or not text.strip() or len(text)>300:
             raise ValueError("Invalid caption cue.")
         clean.append([a,min(b,source_meta["duration"]),text.strip()])
-    return {"mode":mode,"language":language,"cues":clean}
+    return {"mode":mode,"language":language,"cues":clean,"font":font_style}
 
 def remap(cues,cuts):
     offset=0;result=[]
@@ -47,6 +50,7 @@ def write_ass(path,spec,cuts,w,h):
     cues=remap(spec["cues"],cuts)
     if not cues:raise ValueError("No reviewed caption cues overlap this edit.")
     size=max(16,round(h*.036));bottom=max(12,round(h*.18));margin=max(10,round(w*.075))
+    family=CAPTION_FAMILIES[spec.get("font","clean")]
     header=f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {w}
@@ -56,7 +60,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,Arial,{size},&H00FFFFFF,&H0000FFFF,&H00000000,&H50000000,-1,0,0,0,100,100,0,0,1,{max(1,round(h*.002))},1,2,{margin},{margin},{bottom},1
+Style: Default,{family},{size},&H00FFFFFF,&H0000FFFF,&H00000000,&H50000000,-1,0,0,0,100,100,0,0,1,{max(1,round(h*.002))},1,2,{margin},{margin},{bottom},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

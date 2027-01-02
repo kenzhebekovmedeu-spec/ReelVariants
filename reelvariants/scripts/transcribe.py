@@ -9,6 +9,7 @@ import tempfile
 import wave
 
 from reelvariants import probe, run
+from audio_source import AUDIO_SUFFIXES,probe_audio
 from speech_moments import normalize_words
 
 def collect_words(segments, info, duration):
@@ -28,7 +29,7 @@ def collect_words(segments, info, duration):
             "engine":"faster-whisper","review_required":True,"words":clean}
 
 def transcribe(source, model="base", language="auto", threads=2):
-    meta=probe(source)
+    meta=probe_audio(source) if Path(source).suffix.lower() in AUDIO_SUFFIXES else probe(source)
     if not meta["audio"]:raise ValueError("Source has no audio; supply actual reviewed transcript or use visual analysis.")
     if not 1<=threads<=4:raise ValueError("Use 1-4 CPU threads.")
     try:from faster_whisper import WhisperModel

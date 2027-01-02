@@ -25,22 +25,8 @@ def color(c):
     if isinstance(c,tuple): return c
     return tuple(int(c[i:i+2],16) for i in (1,3,5))
 
-def font_candidates(face):
-    wd=Path(os.environ.get("WINDIR","C:/Windows"))/"Fonts"
-    candidates={
-        "serif":[wd/"georgiab.ttf",Path("/System/Library/Fonts/Supplemental/Georgia Bold.ttf"),Path("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf")],
-        "sans":[wd/"arial.ttf",Path("/System/Library/Fonts/Supplemental/Arial.ttf"),Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")],
-        "bold":[wd/"arialbd.ttf",Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf"),Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")],
-        "condensed":[wd/"impact.ttf",Path("/System/Library/Fonts/Supplemental/Impact.ttf"),Path("/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf")],
-        "mono":[wd/"consola.ttf",Path("/System/Library/Fonts/Menlo.ttc"),Path("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf")],
-    }
-    return candidates[face]
-@lru_cache(maxsize=128)
-def font(face,size):
-    for f in font_candidates(face):
-        if f.is_file(): return ImageFont.truetype(str(f),size)
-    # Pillow's scalable default does not have comprehensive Cyrillic glyph coverage.
-    raise ValueError("Install a Unicode serif/sans font (Arial/Georgia or DejaVu Sans/Serif).")
+# All Studio engines use exactly the same bundled licensed font roles.
+from typography import get_font as font
 
 class Cinema:
     def __init__(self, template, scene, assets, width=720):

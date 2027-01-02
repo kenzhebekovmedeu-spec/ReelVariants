@@ -1,0 +1,222 @@
+{
+  "upstream": "https://github.com/google/fonts",
+  "commit": "d50d12f162efc7bde4ce60f64b03949c56c9f317",
+  "derivative": "fontTools static instances; exact axes and original OFL licenses retained",
+  "files": [
+    {
+      "file": "NotoSans-Regular.ttf",
+      "family": "NotoSans",
+      "weight": 400,
+      "source_path": "ofl/notosans/NotoSans[wdth,wght].ttf",
+      "source_sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d",
+      "axes": {
+        "wght": 400,
+        "wdth": 100.0
+      },
+      "sha256": "24c35f25ec4a943a24d5f10c8ff6326f81b7d27b867e0add97b736141c2229c3",
+      "license": "NotoSans-OFL.txt",
+      "names": {
+        "1": "Noto Sans",
+        "2": "Regular",
+        "4": "Noto Sans Regular",
+        "6": "NotoSans-Regular",
+        "16": null,
+        "17": null
+      },
+      "glyphs_verified": "Latin, Russian Cyrillic, Kazakh letters"
+    },
+    {
+      "file": "NotoSans-Bold.ttf",
+      "family": "NotoSans",
+      "weight": 700,
+      "source_path": "ofl/notosans/NotoSans[wdth,wght].ttf",
+      "source_sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d",
+      "axes": {
+        "wght": 700,
+        "wdth": 100.0
+      },
+      "sha256": "78e0f80b06ccfc09c543acf674b6b41444eb3ba562c1984a20f5253c2adad4ce",
+      "license": "NotoSans-OFL.txt",
+      "names": {
+        "1": "Noto Sans",
+        "2": "Bold",
+        "4": "Noto Sans Bold",
+        "6": "NotoSans-Bold",
+        "16": null,
+        "17": null
+      },
+      "glyphs_verified": "Latin, Russian Cyrillic, Kazakh letters"
+    },
+    {
+      "file": "GolosText-Regular.ttf",
+      "family": "GolosText",
+      "weight": 400,
+      "source_path": "ofl/golostext/GolosText[wght].ttf",
+      "source_sha256": "7beaf350d662e9304e61f0781d90ff340ed013c04b2e56607a160db444be2a4c",
+      "axes": {
+        "wght": 400
+      },
+      "sha256": "23a8c016aac7e662688f63d41cad276db15e9c521f3f9518fc42e84e01040f06",
+      "license": "GolosText-OFL.txt",
+      "names": {
+        "1": "Golos Text",
+        "2": "Regular",
+        "4": "Golos Text Regular",
+        "6": "GolosText-Regular",
+        "16": null,
+        "17": null
+      },
+      "glyphs_verified": "Latin, Russian Cyrillic, Kazakh letters"
+    },
+    {
+      "file": "GolosText-SemiBold.ttf",
+      "family": "GolosText",
+      "weight": 600,
+      "source_path": "ofl/golostext/GolosText[wght].ttf",
+      "source_sha256": "7beaf350d662e9304e61f0781d90ff340ed013c04b2e56607a160db444be2a4c",
+      "axes": {
+        "wght": 600
+      },
+      "sha256": "525ba0b1c5b9dc8010424bb6d8066c47a7c1a85a32628377d6566cb756bed4fe",
+      "license": "GolosText-OFL.txt",
+      "names": {
+        "1": "Golos Text SemiBold",
+        "2": "Regular",
+        "4": "Golos Text SemiBold",
+        "6": "GolosText-SemiBold",
+        "16": "Golos Text",
+        "17": "SemiBold"
+      },
+      "glyphs_verified": "Latin, Russian Cyrillic, Kazakh letters"
+    },
+    {
+      "file": "GolosText-Bold.ttf",
+      "family": "GolosText",
+      "weight": 700,
+      "source_path": "ofl/golostext/GolosText[wght].ttf",
+      "source_sha256": "7beaf350d662e9304e61f0781d90ff340ed013c04b2e56607a160db444be2a4c",
+      "axes": {
+        "wght": 700
+      },
+      "sha256": "2ed61c89c551447d118b2542d325487d53dd91b8174621b9b9665e8984e93658",
+      "license": "GolosText-OFL.txt",
+      "names": {
+        "1": "Golos Text",
+        "2": "Bold",
+        "4": "Golos Text Bold",
+        "6": "GolosText-Bold",
+        "16": null,
+        "17": null
+      },
+      "glyphs_verified": "Latin, Russian Cyrillic, Kazakh letters"
+    },
+    {
+      "file": "RobotoCondensed-Bold.ttf",
+      "family": "RobotoCondensed",
+      "weight": 700,
+      "source_path": "ofl/robotocondensed/RobotoCondensed[wght].ttf",
+      "source_sha256": "dace262afcee68a5276f200d8026c57221735c0118ab5fda8c2c0d3dc409a8d0",
+      "axes": {
+        "wght": 700
+      },
+      "sha256": "736bef96ac1905fe76f4dae2938f0db8395889af47e2dadf225c4e985b666d70",
+      "license": "RobotoCondensed-OFL.txt",
+      "names": {
+        "1": "Roboto Condensed",
+        "2": "Bold",
+        "4": "Roboto Condensed Bold",
+        "6": "RobotoCondensed-Bold",
+        "16": null,
+        "17": null
+      },
+      "glyphs_verified": "Latin, Russian Cyrillic, Kazakh letters"
+    },
+    {
+      "file": "RobotoCondensed-Black.ttf",
+      "family": "RobotoCondensed",
+      "weight": 900,
+      "source_path": "ofl/robotocondensed/RobotoCondensed[wght].ttf",
+      "source_sha256": "dace262afcee68a5276f200d8026c57221735c0118ab5fda8c2c0d3dc409a8d0",
+      "axes": {
+        "wght": 900
+      },
+      "sha256": "026d4ac64ed6d2bd6fd2fd6911172d3e1ca0fbb21442dbd9f39f876884391780",
+      "license": "RobotoCondensed-OFL.txt",
+      "names": {
+        "1": "Roboto Condensed Black",
+        "2": "Regular",
+        "4": "Roboto Condensed Black",
+        "6": "RobotoCondensed-Black",
+        "16": "Roboto Condensed",
+        "17": "Black"
+      },
+      "glyphs_verified": "Latin, Russian Cyrillic, Kazakh letters"
+    },
+    {
+      "file": "NotoSerif-Regular.ttf",
+      "family": "NotoSerif",
+      "weight": 400,
+      "source_path": "ofl/notoserif/NotoSerif[wdth,wght].ttf",
+      "source_sha256": "4d8e6761424656867019081a1a01336f3cb086982682698714054fc33f782713",
+      "axes": {
+        "wght": 400,
+        "wdth": 100.0
+      },
+      "sha256": "2c54080f3a3fb85fbe792ea23ce12b30d7dc6899fb13208f3beccf996c19facf",
+      "license": "NotoSerif-OFL.txt",
+      "names": {
+        "1": "Noto Serif",
+        "2": "Regular",
+        "4": "Noto Serif Regular",
+        "6": "NotoSerif-Regular",
+        "16": null,
+        "17": null
+      },
+      "glyphs_verified": "Latin, Russian Cyrillic, Kazakh letters"
+    },
+    {
+      "file": "NotoSerif-Bold.ttf",
+      "family": "NotoSerif",
+      "weight": 700,
+      "source_path": "ofl/notoserif/NotoSerif[wdth,wght].ttf",
+      "source_sha256": "4d8e6761424656867019081a1a01336f3cb086982682698714054fc33f782713",
+      "axes": {
+        "wght": 700,
+        "wdth": 100.0
+      },
+      "sha256": "07a6001f9a96fa0660b4defc9a015bf27ed2c2de60391b2915896f9afe787945",
+      "license": "NotoSerif-OFL.txt",
+      "names": {
+        "1": "Noto Serif",
+        "2": "Bold",
+        "4": "Noto Serif Bold",
+        "6": "NotoSerif-Bold",
+        "16": null,
+        "17": null
+      },
+      "glyphs_verified": "Latin, Russian Cyrillic, Kazakh letters"
+    },
+    {
+      "file": "NotoSansMono-Regular.ttf",
+      "family": "NotoSansMono",
+      "weight": 400,
+      "source_path": "ofl/notosansmono/NotoSansMono[wdth,wght].ttf",
+      "source_sha256": "2cb2adb378a8f574213e23df697050b83c54c27df465a2015552740b2769a081",
+      "axes": {
+        "wght": 400,
+        "wdth": 100.0
+      },
+      "sha256": "fa737bd93120fe1bdca3a4df7d6aed70a990d60addf3c0b445897eea41b5b572",
+      "license": "NotoSansMono-OFL.txt",
+      "names": {
+        "1": "Noto Sans Mono",
+        "2": "Regular",
+        "4": "Noto Sans Mono Regular",
+        "6": "NotoSansMono-Regular",
+        "16": null,
+        "17": null
+      },
+      "glyphs_verified": "Latin, Russian Cyrillic, Kazakh letters"
+    }
+  ]
+}

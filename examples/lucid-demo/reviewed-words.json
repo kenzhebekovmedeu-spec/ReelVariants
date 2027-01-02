@@ -1,0 +1,220 @@
+{
+  "language": "ru",
+  "language_probability": 1,
+  "engine": "faster-whisper",
+  "review_required": false,
+  "words": [
+    {
+      "text": "Одна",
+      "start": 0.0,
+      "end": 0.5,
+      "confidence": 0.559
+    },
+    {
+      "text": "озвучка",
+      "start": 0.5,
+      "end": 1.06,
+      "confidence": 0.882
+    },
+    {
+      "text": "может",
+      "start": 1.06,
+      "end": 1.36,
+      "confidence": 0.992
+    },
+    {
+      "text": "стать",
+      "start": 1.36,
+      "end": 1.7,
+      "confidence": 0.995
+    },
+    {
+      "text": "целым",
+      "start": 1.7,
+      "end": 2.14,
+      "confidence": 0.963
+    },
+    {
+      "text": "роликом.",
+      "start": 2.14,
+      "end": 2.64,
+      "confidence": 0.976
+    },
+    {
+      "text": "Сначала",
+      "start": 3.6,
+      "end": 3.98,
+      "confidence": 0.945
+    },
+    {
+      "text": "выделяем",
+      "start": 3.98,
+      "end": 4.68,
+      "confidence": 0.863
+    },
+    {
+      "text": "смысловые",
+      "start": 4.68,
+      "end": 5.34,
+      "confidence": 0.59
+    },
+    {
+      "text": "фразы.",
+      "start": 5.34,
+      "end": 5.96,
+      "confidence": 0.925
+    },
+    {
+      "text": "Если",
+      "start": 6.68,
+      "end": 6.98,
+      "confidence": 0.971
+    },
+    {
+      "text": "речь",
+      "start": 6.98,
+      "end": 7.28,
+      "confidence": 0.673
+    },
+    {
+      "text": "о",
+      "start": 7.28,
+      "end": 7.42,
+      "confidence": 0.673
+    },
+    {
+      "text": "вопросе,",
+      "start": 7.42,
+      "end": 8.34,
+      "confidence": 0.582
+    },
+    {
+      "text": "появляется",
+      "start": 8.48,
+      "end": 9.02,
+      "confidence": 0.888
+    },
+    {
+      "text": "сообщение.",
+      "start": 9.02,
+      "end": 9.9,
+      "confidence": 0.901
+    },
+    {
+      "text": "Для",
+      "start": 10.78,
+      "end": 10.98,
+      "confidence": 0.867
+    },
+    {
+      "text": "важной",
+      "start": 10.98,
+      "end": 11.4,
+      "confidence": 0.973
+    },
+    {
+      "text": "идеи,",
+      "start": 11.4,
+      "end": 12.14,
+      "confidence": 0.928
+    },
+    {
+      "text": "объёмный",
+      "start": 12.14,
+      "end": 12.64,
+      "confidence": 0.685
+    },
+    {
+      "text": "предмет.",
+      "start": 12.64,
+      "end": 13.42,
+      "confidence": 0.945
+    },
+    {
+      "text": "Цвет",
+      "start": 14.08,
+      "end": 14.38,
+      "confidence": 0.966
+    },
+    {
+      "text": "выделяет",
+      "start": 14.38,
+      "end": 14.98,
+      "confidence": 0.91
+    },
+    {
+      "text": "главное,",
+      "start": 14.98,
+      "end": 15.64,
+      "confidence": 0.578
+    },
+    {
+      "text": "а",
+      "start": 15.98,
+      "end": 16.1,
+      "confidence": 0.715
+    },
+    {
+      "text": "титры",
+      "start": 16.1,
+      "end": 16.38,
+      "confidence": 0.715
+    },
+    {
+      "text": "идут",
+      "start": 16.38,
+      "end": 16.72,
+      "confidence": 0.872
+    },
+    {
+      "text": "за",
+      "start": 16.72,
+      "end": 16.9,
+      "confidence": 0.895
+    },
+    {
+      "text": "речью.",
+      "start": 16.9,
+      "end": 17.32,
+      "confidence": 0.876
+    },
+    {
+      "text": "На",
+      "start": 18.18,
+      "end": 18.3,
+      "confidence": 0.804
+    },
+    {
+      "text": "таймлайне",
+      "start": 18.3,
+      "end": 18.98,
+      "confidence": 0.351
+    },
+    {
+      "text": "всё",
+      "start": 18.98,
+      "end": 19.22,
+      "confidence": 0.51
+    },
+    {
+      "text": "становится",
+      "start": 19.22,
+      "end": 19.72,
+      "confidence": 0.844
+    },
+    {
+      "text": "одной",
+      "start": 19.72,
+      "end": 20.18,
+      "confidence": 0.859
+    },
+    {
+      "text": "историей.",
+      "start": 20.18,
+      "end": 20.68,
+      "confidence": 0.851
+    }
+  ],
+  "source_duration": 21.451156,
+  "review_note": "Compared against the original synthetic narration script; corrected known ASR spelling and split words."
+}

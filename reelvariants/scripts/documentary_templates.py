@@ -69,8 +69,9 @@ def catalog():
     rows = []
     from expert_templates import ID as expert_id, SPEC as expert_spec, KINDS as expert_kinds
     from kinetic_templates import ID as kinetic_id, SPEC as kinetic_spec, KINDS as kinetic_kinds
-    styles={kinetic_id:kinetic_spec,expert_id:expert_spec,**TEMPLATES}
-    families={expert_id:("Expert Motion",expert_kinds),kinetic_id:("Kinetic Motion",kinetic_kinds)}
+    from voice_templates import ID as voice_id, SPEC as voice_spec, KINDS as voice_kinds
+    styles={voice_id:voice_spec,kinetic_id:kinetic_spec,expert_id:expert_spec,**TEMPLATES}
+    families={voice_id:("Lucid Voice Motion",voice_kinds),expert_id:("Expert Motion",expert_kinds),kinetic_id:("Kinetic Motion",kinetic_kinds)}
     for slug, spec in styles.items():
         preview = ROOT / "assets" / "previews" / (slug + ".mp4")
         poster = preview.with_suffix(".jpg")

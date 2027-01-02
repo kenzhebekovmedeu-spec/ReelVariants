@@ -28,7 +28,8 @@ def build_gallery(folder,studio,assets,motion,lang):
         shutil.copyfile(cover,covers/(slug+".jpg"))
         title=row["ru"] if ru else row["title"]
         desc=row["ru_description"] if ru else row["description"]
-        chunks["studio"].append(card(slug,title,desc,row["collection"],"9:16", "studio",ru,video=Path(row["preview"]).name))
+        meta=("Из озвучки / " if ru else "Voiceover / ")+row["collection"] if row.get("voice_only") else row["collection"]
+        chunks["studio"].append(card(slug,title,desc,meta,"9:16", "studio",ru,video=Path(row["preview"]).name))
     for row in motion:
         slug=row["id"]
         cover=motion_dir/row["cover"]

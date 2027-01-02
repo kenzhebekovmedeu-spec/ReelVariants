@@ -46,6 +46,7 @@ STUDIO={
     "paper-dossier": ("Field Dossier","Paper Documentary","Cartographic grids, evidence and annotations","#91c7ac",(.12,.4,.7)),
     "expert-interface": ("Expert Interface","Expert Motion","Animated interfaces, processes and devices","#c3ed87",(.12,.4,.85)),
     "kinetic-pulse": ("Kinetic Pulse","Kinetic Motion","Impact type, luminous 3D shapes and moving depth","#dcff62",(.15,.34,.95)),
+    "lucid-voice": ("Lucid Voice Motion","Voiceover","Soft dimensional visuals with active-word captions","#5499f1",(.10,.71,.93)),
 }
 
 def font(size,bold=False):
@@ -135,4 +136,4 @@ def studio_covers(selected=None):
 if __name__=="__main__":
     motion_covers()
     studio_covers()
-    print("30 real-frame covers generated.")
+    print("31 real-frame covers generated.")

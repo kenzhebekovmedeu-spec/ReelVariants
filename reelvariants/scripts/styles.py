@@ -129,7 +129,7 @@ class Overlay:
     def roundbox(self,x,y,w,h,r,fill,**kwargs):
         self.shape(x,y,f"m {r} 0 l {w-r} 0 b {w} 0 {w} 0 {w} {r} l {w} {h-r} b {w} {h} {w} {h} {w-r} {h} l {r} {h} b 0 {h} 0 {h} 0 {h-r} l 0 {r} b 0 0 0 0 {r} 0",fill,**kwargs)
 
-    def text(self, x,y,value,size,fill,*,font="Arial",bold=True,align=7,width=20,lines=3,dx=0,dy=0,spacing=0,outline=0,pop=False,layer=5,delay=0):
+    def text(self, x,y,value,size,fill,*,font="Golos Text",bold=True,align=7,width=20,lines=3,dx=0,dy=0,spacing=0,outline=0,pop=False,layer=5,delay=0):
         if not value: return
         tags=rf"\an{align}{self.pos(x,y,dx,dy)}\fn{font}\fs{size}\b{1 if bold else 0}\1c{color(fill)}\3c&H151015&\bord{outline}\shad0\fsp{spacing}\fad({min(110,self.enter)},{self.exit})"
         if pop:
@@ -159,7 +159,7 @@ def draw_full(spec,cue):
         # The labels describe actual reviewed content, not made-up measurements.
         points=cue["points"];count=len(points)
         fs=138 if len(cue["headline"])<=17 else 100 if len(cue["headline"])<=30 else 72
-        o.text(540,264,cue["headline"],fs,fg,font="Georgia" if serif else "Arial",align=8,width=18,lines=3,dy=50,pop=not serif)
+        o.text(540,264,cue["headline"],fs,fg,font="Noto Serif" if serif else "Golos Text",align=8,width=18,lines=3,dy=50,pop=not serif)
         height=156 if count>=3 else 220
         gap=30 if count>=3 else 46
         y0=820-(count*height+(count-1)*gap)//2+120
@@ -170,10 +170,10 @@ def draw_full(spec,cue):
                 o.shape(x+14,y+13,f"m 0 0 l {w} 4 {w-8} {height} 8 {height+4}",muted,layer=1,dx=65,delay=delay)
                 o.shape(x,y,f"m 0 8 l {w} 0 {w-6} {height} 5 {height-5}","FEF8E9",border=1,stroke="B7A990",layer=2,dx=-55,delay=delay)
                 o.box(x+20,y+26,13,height-54,accent,layer=3,delay=delay)
-                o.text(x+68,y+38,t,62,fg,font="Georgia",width=25,lines=2,dx=-40,delay=delay)
+                o.text(x+68,y+38,t,62,fg,font="Noto Serif",width=25,lines=2,dx=-40,delay=delay)
             elif style=="premium-commercial" or style=="cinematic-storytelling":
                 o.box(164,y+height-8,752,2,accent,alpha=62,layer=2,dx=70,delay=delay)
-                o.text(540,y+25,t,70,fg,font="Georgia",bold=False,align=8,width=26,lines=2,dy=35,delay=delay)
+                o.text(540,y+25,t,70,fg,font="Noto Serif",bold=False,align=8,width=26,lines=2,dy=35,delay=delay)
                 if style=="premium-commercial":o.marker(120,y+45,accent)
             elif style=="dynamic-entertainment":
                 x=82+55*(i%2);w=866-30*(i%2)
@@ -243,7 +243,7 @@ def draw_full(spec,cue):
             o.box(480,865+i*59,320-i*42,13,"326357",layer=4,dx=110)
         o.roundbox(285,1151,510,65,30,accent,layer=4,dx=-70)
     fs=138 if len(cue["headline"])<=17 else 100 if len(cue["headline"])<=30 else 72
-    o.text(540,344,cue["headline"],fs,fg,font="Georgia" if serif else "Arial",align=8,width=20,lines=3,dy=65,pop=not serif)
+    o.text(540,344,cue["headline"],fs,fg,font="Noto Serif" if serif else "Golos Text",align=8,width=20,lines=3,dy=65,pop=not serif)
     o.text(540,1395,cue["detail"],50,fg,bold=False,align=8,width=39,lines=3,dy=55)
     o.box(448,1570,184,5,accent,layer=4)
     return o.events
@@ -267,14 +267,14 @@ def draw_card(spec,cue):
         o.shape(78,y,"m 0 10 l 912 0 928 315 22 327","F2E9D5",dy=52,layer=2)
         o.box(107,y+26,92,9,accent,layer=3,dy=52)
         o.box(108,y+290,846,2,"8D7B63",alpha=75,layer=3)
-        o.text(108,y+45,headline,size,"211D1A",font="Georgia",width=22,dy=44)
+        o.text(108,y+45,headline,size,"211D1A",font="Noto Serif",width=22,dy=44)
         o.text(111,y+226,detail,42,"5A4034",bold=False,width=46,lines=2,dy=44)
         o.shape(910,y-12,"m 0 0 l 93 9 88 42 0 35",accent,layer=4,dy=38)
     elif style=="premium-commercial":
         o.roundbox(74,y,932,302,12,"161719",alpha=69,dy=45)
         o.box(102,y+22,2,250,accent,layer=3,dy=45)
         o.box(130,y+22,782,2,accent,alpha=70,layer=2,dx=50)
-        o.text(132,y+66,headline,max(56,size-7),"FFF4E0",font="Georgia",bold=False,width=23,dy=32)
+        o.text(132,y+66,headline,max(56,size-7),"FFF4E0",font="Noto Serif",bold=False,width=23,dy=32)
         o.text(132,y+229,detail,40,accent,bold=False,width=44,lines=2,spacing=1,dy=20)
         o.marker(925,y+27,accent)
     elif style=="dynamic-entertainment":
@@ -287,7 +287,7 @@ def draw_card(spec,cue):
     elif style=="cinematic-storytelling":
         o.box(54,y+10,972,290,"0A0A0D",alpha=104,dy=18)
         o.box(137,y+30,806,2,accent,alpha=36,layer=2)
-        o.text(540,y+63,headline,max(56,size-9),"F5F0E5",font="Georgia",bold=False,align=8,width=24,spacing=1,dy=20,outline=1)
+        o.text(540,y+63,headline,max(56,size-9),"F5F0E5",font="Noto Serif",bold=False,align=8,width=24,spacing=1,dy=20,outline=1)
         o.text(540,y+224,detail,40,accent,bold=False,align=8,width=44,lines=2,dy=17)
         o.box(458,y+290,164,2,accent,layer=2)
     elif style=="visual-explainer":
@@ -328,7 +328,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,Arial,64,&H00FFFFFF,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: Default,Golos Text,64,&H00FFFFFF,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

@@ -1,0 +1,114 @@
+{
+  "source": "voice.wav",
+  "words": "reviewed-words.json",
+  "transcript_reviewed": true,
+  "width": 540,
+  "height": 960,
+  "fps": 24,
+  "variants": [
+    {
+      "name": "Lucid-Voice-Demo",
+      "template": "lucid-voice",
+      "scenes": [
+        {
+          "kind": "device",
+          "start": 0,
+          "end": 3.36,
+          "headline": "Из голоса — в ролик",
+          "items": [
+            "Озвучка",
+            "Видеоряд",
+            "Готовый ролик"
+          ],
+          "symbols": [
+            "mic"
+          ],
+          "reveal_at": [
+            0.42,
+            1.3,
+            2.1
+          ]
+        },
+        {
+          "kind": "contrast",
+          "start": 3.36,
+          "end": 6.44,
+          "headline": "Выделяем смысл",
+          "items": [
+            "Длинная речь",
+            "Главная фраза"
+          ],
+          "symbols": [
+            "mic",
+            "type"
+          ],
+          "reveal_at": [
+            0.18,
+            1.25
+          ]
+        },
+        {
+          "kind": "message",
+          "start": 6.44,
+          "end": 10.44,
+          "headline": "Показываем вопрос",
+          "items": [
+            "Пример сообщения",
+            "Что показать дальше?"
+          ],
+          "symbols": [
+            "chat"
+          ]
+        },
+        {
+          "kind": "object",
+          "start": 10.44,
+          "end": 13.8,
+          "headline": "Важная идея",
+          "items": [
+            "Объёмный предмет"
+          ],
+          "symbols": [
+            "idea"
+          ]
+        },
+        {
+          "kind": "swatches",
+          "start": 13.8,
+          "end": 16.0,
+          "headline": "Цвет выделяет главное",
+          "items": [
+            "Цветовой акцент"
+          ],
+          "accent": "blue"
+        },
+        {
+          "kind": "type",
+          "start": 16.0,
+          "end": 18.0,
+          "headline": "Титры",
+          "items": [
+            "В ритме речи"
+          ]
+        },
+        {
+          "kind": "timeline",
+          "start": 18.0,
+          "end": 21.451156,
+          "headline": "Одна история",
+          "items": [
+            "Голос",
+            "Сцены",
+            "Титры"
+          ],
+          "reveal_at": [
+            0.1,
+            0.55,
+            0.95
+          ],
+          "tone": "deep"
+        }
+      ]
+    }
+  ]
+}

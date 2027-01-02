@@ -16,6 +16,8 @@ from smart_framing import smart_shots, shot_filter
 from captions import read_caption_plan, write_ass
 from styles import read_style_plan, grade_filter, punch_filter, write_graphics
 from sound_design import make_soundscape
+from typography import prepare_ass_fonts
+from color_grade import validate as validate_color_grade, filter_chain as color_filter
 
 VIDEO_SUFFIXES = {".mp4", ".mov", ".mkv", ".webm", ".m4v"}
 SAFE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
@@ -45,6 +47,7 @@ def probe(path):
     dw,dh = (video["height"],video["width"]) if abs(rotation) % 180 == 90 else (video["width"],video["height"])
     return {"duration": duration, "width": video["width"], "height": video["height"], "display_width":dw,"display_height":dh,
             "fps": float(Fraction(video.get("avg_frame_rate") or "0/1")),
+            "color_transfer":video.get("color_transfer"),"color_primaries":video.get("color_primaries"),"color_space":video.get("color_space"),"color_range":video.get("color_range"),
             "video_index": video["index"], "audio": any(s.get("codec_type") == "audio" for s in streams), "subtitle_tracks": [{"index":s["index"], "language":s.get("tags",{}).get("language")} for s in streams if s.get("codec_type")=="subtitle"]}
 
 def load_plan(path, allow_same_cuts=False):
@@ -96,12 +99,15 @@ def load_plan(path, allow_same_cuts=False):
                     raise ValueError("Focus points must be [x,y] in the range 0 to 1.")
         captions=read_caption_plan(item,meta,raw.get("source_has_visible_captions"))
         style_spec=read_style_plan(item,duration)
+        grade=validate_color_grade(item.get("color_grade"),item.get("template") or style_spec["style"])
+        if grade and color_filter(grade) and meta.get("color_transfer") in ("smpte2084","arib-std-b67"):
+            raise ValueError("Tone-map HDR to an inspected SDR copy before applying an SDR color grade.")
         if style_spec["style"] and w*16!=h*9:
             raise ValueError("Creative style templates require a 9:16 canvas.")
         if any(c["anchor"]=="full" for c in style_spec["graphics"]) and (raw.get("source_has_visible_captions") is not False or meta["subtitle_tracks"]):
             raise ValueError("Confirm the actual source has no existing captions before using full-frame graphic inserts; use top/lower graphics otherwise.")
         names.add(name.lower()); sequences.add(sequence)
-        plans.append({"name": name, "hypothesis": hypothesis.strip(), "segments": cuts, "duration": duration, "focus":focus, "captions":captions, **style_spec, **{k: item[k] for k in ("editorial_score","evidence","replay","replay_evidence") if k in item}})
+        plans.append({"name": name, "hypothesis": hypothesis.strip(), "segments": cuts, "duration": duration, "focus":focus, "captions":captions,"color_grade":grade, **style_spec, **{k: item[k] for k in ("editorial_score","evidence","replay","replay_evidence") if k in item}})
     return source, meta, {"width": w, "height": h, "fps": fps, "framing": framing, "source_has_visible_captions": raw.get("source_has_visible_captions"), "variants": plans, "provenance": raw.get("provenance", {})}
 
 def render_one(source, meta, plan, variant, target):
@@ -161,16 +167,17 @@ def render_one(source, meta, plan, variant, target):
             labels.append(f"[a{i}]")
     caption_spec=variant.get("captions", {"mode":"preserve"})
     post=[]
-    grade=grade_filter(style,intensity)
-    if grade: post.append(grade)
+    grade=color_filter(variant["color_grade"]) if variant.get("color_grade") is not None else grade_filter(style,intensity)
+    if grade:post.extend([grade,"format=yuv420p"])
+    font_dir=prepare_ass_fonts(target.parent) if variant.get("graphics") or caption_spec["mode"]=="add" else None
     if variant.get("graphics"):
         graphic_path=target.parent/(variant["name"]+"-graphics.ass")
         write_graphics(graphic_path,variant,w,h)
-        post.append(f"ass=filename={graphic_path.name}")
+        post.append(f"ass=filename={graphic_path.name}:fontsdir={font_dir}")
     if caption_spec["mode"]=="add":
         caption_path=target.parent/(variant["name"]+"-captions.ass")
         write_ass(caption_path,caption_spec,variant["segments"],w,h)
-        post.append(f"ass=filename={caption_path.name}")
+        post.append(f"ass=filename={caption_path.name}:fontsdir={font_dir}")
     video_label="vbase" if post else "v"
     filters.append("".join(labels) + f"concat=n={len(variant['segments'])}:v=1:a={int(has_audio)}[{video_label}]" + ("[a]" if has_audio else ""))
     if post: filters.append("[vbase]"+",".join(post)+"[v]")
@@ -197,6 +204,7 @@ def render_one(source, meta, plan, variant, target):
     actual["reframe"]=reframe
     actual["style"]=style
     actual["sound_design"]=variant.get("sound_design","none")
+    actual["color_grade"]=variant.get("color_grade")
     actual["caption_mode"]=caption_spec["mode"]
     actual["caption_language"]=caption_spec.get("language")
     if (actual["width"], actual["height"]) != (w, h) or abs(actual["fps"] - fps) > 0.1 or abs(actual["duration"] - variant["duration"]) > max(0.15, len(variant["segments"])/fps+0.05) or actual["audio"] != (has_audio or sound_enabled):

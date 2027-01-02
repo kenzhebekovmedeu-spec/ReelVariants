@@ -15,6 +15,7 @@ from array import array
 
 import reelvariants as rv
 from captions import write_ass
+from typography import prepare_ass_fonts
 from documentary_templates import TEMPLATES, load_assets, validate_scenes, finite
 from expert_templates import ID as EXPERT_ID, validate as validate_expert
 from kinetic_templates import ID as KINETIC_ID, validate as validate_kinetic
@@ -86,7 +87,7 @@ def render_variant(source,meta,plan,v,assets,target,art_width,base_cache=None):
     w,h,fps=(plan[x] for x in ("width","height","fps"))
     temp=target.parent
     base_cache={} if base_cache is None else base_cache
-    base_key=json.dumps([v["segments"],v["focus"],plan["framing"],w,h,fps])
+    base_key=json.dumps([v["segments"],v["focus"],plan["framing"],w,h,fps,v.get("color_grade")])
     base=temp/(v["name"]+"-base.mp4")
     # Preserve the exact original narration and cut points. Add captions after
     # compositing so they remain legible during full-frame animation.
@@ -140,7 +141,8 @@ def render_variant(source,meta,plan,v,assets,target,art_width,base_cache=None):
     if v["captions"]["mode"]=="add":
         cc=temp/(v["name"]+"-captions.ass")
         write_ass(cc,v["captions"],v["segments"],w,h)
-        filters.append(f"[edited]ass=filename={cc.name}[captioned]");vf="[captioned]"
+        font_dir=prepare_ass_fonts(temp)
+        filters.append(f"[edited]ass=filename={cc.name}:fontsdir={font_dir}[captioned]");vf="[captioned]"
     af=None
     if v["paper_sound"]=="paper":
         fx=temp/(v["name"]+"-paper.wav")
