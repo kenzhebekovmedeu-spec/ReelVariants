@@ -4,11 +4,11 @@ from pathlib import Path
 from documentary_templates import finite,short_text
 ID="lucid-voice"
 SPEC={"title":"Lucid Voice Motion","ru":"Lucid / Монтаж из озвучки","description":"Narration-only: dimensional objects, clean interfaces, a real speech timeline and active-word captions.","ru_description":"Монтаж из одной озвучки: объёмные предметы, светлые интерфейсы и подсветка слов по речи.","best_for":["voiceover","explainer","tech","education","business","story"],"voice_only":True}
-KINDS=("message","object","swatches","timeline","contrast","type","device","motion_insert")
+KINDS=("message","object","swatches","timeline","contrast","type","device","checklist","motion_insert")
 SYMBOLS=("mic","play","frame","cut","chat","type","palette","phone","monitor","check","folder","book","globe","pin","chart","camera","idea","question","clock","none")
 TONES=("light","deep","warm")
 ACCENTS=("blue","teal","amber","violet")
-LIMITS={"message":(1,2),"object":(0,2),"swatches":(0,3),"timeline":(2,4),"contrast":(2,2),"type":(1,3),"device":(1,3)}
+LIMITS={"message":(1,2),"object":(0,2),"swatches":(0,3),"timeline":(2,4),"contrast":(2,2),"type":(1,3),"device":(1,3),"checklist":(2,5)}
 
 def validate(raw,duration,fps,assets,base=None):
     if not isinstance(raw,list) or not 1<=len(raw)<=100:raise ValueError("Author 1-100 meaning-driven visual scenes.")
@@ -50,10 +50,15 @@ def validate(raw,duration,fps,assets,base=None):
         if tone not in TONES or accent not in ACCENTS:raise ValueError("Choose a known tone and accent.")
         beats=item.get("reveal_at")
         span=(end-start)/fps
-        if beats is None:beats=[min(.12+i*.28,max(0,span-.2)) for i in range(len(labels))]
+        if beats is None:
+            if kind=="checklist":
+                beats=[.08+i*(span-.43)/max(1,len(labels)-1) for i in range(len(labels))]
+            else:beats=[min(.12+i*.28,max(0,span-.2)) for i in range(len(labels))]
         elif not isinstance(beats,list) or len(beats)!=len(labels):raise ValueError("reveal_at needs one time for each item.")
         beats=[finite(x,"reveal_at") for x in beats]
         if any(x<0 or x>span-.15 for x in beats) or beats!=sorted(beats):raise ValueError("Reveal beats must be scene-local and ordered.")
+        if kind=="checklist" and (beats[-1]>span-.24 or any(b-a<.22 for a,b in zip(beats,beats[1:]))):
+            raise ValueError("Checklist needs at least 0.22 s between reveals and 0.24 s to settle; use fewer items or a longer scene.")
         result.append({"kind":kind,"start_frame":start,"end_frame":end,"start":start/fps,"end":end/fps,"headline":head,"detail":detail,"items":labels,"symbols":symbols,"objects":objects,"tone":tone,"accent":accent,"reveal_at":beats})
         cursor=end
     if cursor!=total:raise ValueError("The final visual scene must end with the narration.")

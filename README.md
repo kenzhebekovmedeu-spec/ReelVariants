@@ -4,9 +4,13 @@
 
 ReelVariants is an open-source local editing toolkit and Agent Skill. Give it your own footage or an authorized source link; the agent reviews the speech, proposes real rendered templates, follows your selection and assembles different short-form edits. It preserves narration, cuts filler, fills a vertical canvas and exports checked MP4s. No second paid service is required.
 
+## v0.14 - Native production toolkit
+
+Five complementary production workflows now run locally: B-roll audition with real contact sheets, a new staggered checklist animation for Lucid, quiet frame-aligned nonmusical sound accents (with a separate WAV), controlled same-headline/same-frame cover color variants, and a portable editable JSON project with referenced media and hashes. These helpers use the existing Pillow/FFmpeg stack, not extra subscriptions or external skill installs. They support the agent's judgment, rather than promising automated taste or a native NLE project. [Production workflow and commands](reelvariants/references/production.md).
+
 ## v0.13 - Voiceover-first Lucid Motion, typography and color
 
-**One voice recording, a complete visual reel.** Lucid Voice Motion is the audio-only default in the Agent Skill. It builds meaningful visual scenes across the entire narration from reviewed local word timestamps, original icons and dimensional cards, actual speech waveform and edit timeline, with active-word highlighting. The coding agent authors the semantic plan; the renderer refuses gaps, fake unreviewed transcripts and duplicated variants. Seven native scene kinds plus optional already-rendered silent vertical animation inserts. No source video, paid plugin, or mandatory soundtrack required.
+**One voice recording, a complete visual reel.** Lucid Voice Motion is the audio-only default in the Agent Skill. It builds meaningful visual scenes across the entire narration from reviewed local word timestamps, original icons and dimensional cards, actual speech waveform and edit timeline, with active-word highlighting. The coding agent authors the semantic plan; the renderer refuses gaps, fake unreviewed transcripts and duplicated variants. Eight native scene kinds plus optional already-rendered silent vertical animation inserts. No source video, paid plugin, or mandatory soundtrack required.
 
 | Lucid Voice Motion |
 | --- |

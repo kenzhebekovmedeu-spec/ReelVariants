@@ -7,6 +7,7 @@ from documentary_templates import load_assets
 from speech_moments import normalize_words
 from reelvariants import probe,SAFE_NAME,RESERVED
 from voice_templates import ID,validate
+from audio_accents import reveal_cues,write_accents
 
 def prepare(source,out,model,language,threads):
     from transcribe import transcribe
@@ -61,7 +62,9 @@ def read_plan(path):
         key=json.dumps(scenes,sort_keys=True)
         if key in fingerprints:raise ValueError("Voice-only variants must have genuinely different visual staging.")
         fingerprints.add(key);names.add(name.casefold())
-        result.append({"template":ID,"name":name,"scenes":scenes})
+        mode=v.get("sound_design","checklist")
+        cues=reveal_cues(scenes,fps,duration,mode)
+        result.append({"template":ID,"name":name,"scenes":scenes,"sound_design":mode,"sound_cues":cues})
     return source,meta,words,assets,{"width":width,"height":height,"fps":fps,"variants":result,"language":data.get("language")}
 
 def render(source,meta,words,assets,settings,variant,target,art_width):
@@ -73,6 +76,14 @@ def render(source,meta,words,assets,settings,variant,target,art_width):
     wave=waveform(source,duration)
     cmd=["ffmpeg","-hide_banner","-loglevel","error","-nostdin","-n","-f","rawvideo","-pix_fmt","rgb24","-s",f"{aw}x{ah}","-r",str(fps),"-i","-",
          "-protocol_whitelist","file,crypto,data","-i",str(source),"-map","0:v:0","-map","1:a:0","-vf",f"scale={width}:{height}:flags=lanczos,setsar=1","-frames:v",str(n),"-c:v","libx264","-threads","2","-preset","veryfast","-crf","18","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-shortest","-map_metadata","-1","-movflags","+faststart",str(target)]
+    accents=None
+    if variant.get("sound_cues"):
+        fx=target.with_name(target.stem+"-sfx.wav")
+        accents=write_accents(fx,duration,variant["sound_cues"])
+        idx=cmd.index("-map")
+        cmd[idx:idx]=["-i",str(fx),"-filter_complex",
+                      "[1:a:0]volume=0.94[voice];[voice][2:a:0]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.97:level=false:latency=1[mix]"]
+        cmd[cmd.index("1:a:0")]="[mix]"
     proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
     try:
         for i,sc in enumerate(variant["scenes"]):
@@ -102,6 +113,7 @@ def render(source,meta,words,assets,settings,variant,target,art_width):
     actual=probe(target)
     if (actual["width"],actual["height"])!=(width,height) or not actual["audio"] or abs(actual["duration"]-duration)>max(.12,2/fps) or abs(actual["fps"]-fps)>.1:raise ValueError("Voice montage verification failed.")
     subprocess.run(["ffmpeg","-v","error","-nostdin","-xerror","-threads","2","-i",str(target),"-f","null","-"],check=True)
+    if accents is not None:actual["sound_effects"]=accents
     return actual
 
 def main(argv=None):
@@ -121,6 +133,7 @@ def main(argv=None):
         if a.dry_run:return 0
         out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
         names=[v["name"]+".mp4" for v in settings["variants"]]+["report.json"]
+        names.extend(v["name"]+"-sfx.wav" for v in settings["variants"] if v["sound_cues"])
         if any((out/x).exists() for x in names):raise ValueError("Use a fresh output folder, no overwrite.")
         with tempfile.TemporaryDirectory(prefix=".rv-voice-",dir=out) as tmp:
             d=Path(tmp);result={"source":source.name,"engine":"lucid-voice","source_duration":meta["duration"],"language":settings["language"],"variants":[]}

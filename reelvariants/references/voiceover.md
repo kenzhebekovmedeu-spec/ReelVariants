@@ -20,6 +20,7 @@ Times are seconds relative to the **whole** audio. Every scene begins exactly at
 
 | Kind | Native content |
 | --- | --- |
+| checklist | 2–5 actual process/list items, independently animated dimensional icon rows; staggered word-time reveals |
 | device | 1–3 meaningful UI rows on a projected original phone-like panel |
 | contrast | 2 compared states, with relevant icons or two local original images |
 | message | 1–2 labels of an illustrative message/notification, not a false real quote |
@@ -49,6 +50,8 @@ Built-in semantic symbols: mic, play, frame, cut, chat, type, palette, phone, mo
 }
 ```
 This is an illustrative structure for an eight-second voice only; never reuse these words in an unrelated recording. A real plan must match its exact input duration and all actual phrases. For an adapted optional 3D insert use `{"kind":"motion_insert","start":3,"end":6,"clip":"my-original-silent-portrait.mp4","clip_start":0,"tone":"deep"}` and inspect caption contrast.
+
+For checklist scenes, allow at least 0.22 s between entries and 0.24 s to settle. Variant-level `sound_design` is `checklist` by default, `accents` to include other visibly timed reveals, or `off` for clean narration. An original quiet nonmusical cue layer is mixed only when events exist; its WAV and frame-aligned cue report remain separate. See [production tools](production.md) for visual asset audition, cover comparisons and portable editable plan bundles.
 
 ## 4. Render and inspect
 ```sh

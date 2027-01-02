@@ -295,6 +295,27 @@ class Lucid:
                 else:self.icon(layer,sym(i,"question" if i==0 else "check"),137,118,82,bg="#818fa4" if i==0 else self.accent)
                 self.text(layer,label[i],137,242,34,"#172a45" if i==0 else "#eff7ff",245,2,"bold","center")
                 self.place(im,layer,207+306*i+(1-z)*(-80 if i==0 else 80),514+(1-z)*52,.92+.08*z,ax=.05,ay=.18*(-1 if i==0 else 1),az=(-.10 if i==0 else .10)*(1-.55*z))
+        elif kind=="checklist":
+            self.heading(im,t)
+            # Every row has a distinct reveal; the animation retains one stable visual anchor.
+            h=100 if len(label)>3 else 132
+            gap=18;top=302+(550-(len(label)*h+(len(label)-1)*gap))/2
+            dark=self.tone=="deep"
+            for i,value in enumerate(label):
+                z=self.revelation(t,i,D)
+                if z<=0:continue
+                layer=self.new_card(598,h,r=25,dark=dark)
+                d=ImageDraw.Draw(layer)
+                self.icon(layer,sym(i,"check"),57,h/2,33)
+                size=32 if len(label)>3 else 39
+                maxw=400
+                single=d.textlength(value,font=get_font("semibold",self.q(size)))<=self.q(maxw)
+                self.text(layer,value,110,round((h-size*(1 if single else 2)*1.12)/2),size,
+                          "#f5f8ff" if dark else "#162741",maxw,2,"semibold")
+                self.text(layer,f"{i+1:02}",555,round((h-22)/2),23,
+                          "#acc5e9" if dark else "#617089",55,1,"mono","center")
+                self.place(im,layer,360+(1-z)*64,top+i*(h+gap)+h/2+(1-z)*26,
+                           .94+.06*z,ax=.045*(1-z),ay=-.16*(1-z),az=-.025*(1-z),shadow=9)
         elif kind=="device":
             self.heading(im,t)
             layer=self.new_card(385,640,r=51,dark=True);d=ImageDraw.Draw(layer)
