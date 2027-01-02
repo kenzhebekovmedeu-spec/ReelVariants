@@ -25,3 +25,5 @@ A UTF-8 JSON object. `source` is the path to one existing local video relative t
 ## Creative style fields (v0.6)
 
 Add a named `style`, optional `style_intensity`, `graphics` and `sound_design` to a variant. See the complete [style library and JSON example](styles.md). The styled renderer expects 9:16. Unlike source-time speech caption cues, graphic cues are output/edit-relative. Plain existing plans remain valid; no extra audio is added unless requested in the plan.
+
+For long speech highlights, framing "smart" uses shot-wise face-aware framing with optional OpenCV; see framing-captions.md. Existing modes remain unchanged.

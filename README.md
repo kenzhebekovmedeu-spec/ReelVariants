@@ -2,7 +2,17 @@
 
 **One recording. Multiple distinct edits. Choose an actual montage before rendering.**
 
-ReelVariants is an open-source local editing toolkit and Agent Skill. Give it your own footage; the agent reviews the speech, proposes real rendered templates, follows your selection and assembles different short-form edits. It preserves narration, cuts filler, fills a vertical canvas and exports checked MP4s. No second paid service is required.
+ReelVariants is an open-source local editing toolkit and Agent Skill. Give it your own footage or an authorized source link; the agent reviews the speech, proposes real rendered templates, follows your selection and assembles different short-form edits. It preserves narration, cuts filler, fills a vertical canvas and exports checked MP4s. No second paid service is required.
+
+## v0.8 — Smart Clipping
+
+- **Link or local source:** one managed entry point for registered local sources, authorized YouTube downloads and direct HTTPS video files. Approved exports remain separate and cleanup still requires approval.
+- **Word-timed multilingual speech:** optional local faster-whisper (CPU INT8). The shortlist uses complete sentence/pause boundaries, ranks structural editability, and chooses disjoint moments without inventing popularity data. The agent reviews the full transcript and footage for meaning and payoff.
+- **Shot-aware vertical reframe:** optional OpenCV YuNet detects faces independently in each camera shot, with stable median framing. Wide groups and slides can retain full context over a blurred background; explicit focus and motion fallback remain available.
+- No paid API keys. The first local speech model download and OpenCV install are optional; the previous Studio workflow still works without either. Review multilingual transcription accuracy.
+- Inspired by [Claude Clipping Tool](https://github.com/Plextrang/Claude-Video-Clipper); its MIT attribution and the bundled YuNet model license are included. No Clipper sound effects, music or private reference footage are bundled.
+
+See the [smart clipping guide](reelvariants/references/smart-clipping.md) for the source-to-clip workflow.
 
 ## v0.7 — Studio Collection 01: Paper Documentary
 
@@ -55,7 +65,7 @@ Review actual speech instead of treating quiet gaps as automatic instructions. N
 
 ### Basic and advanced legacy utilities
 
-The v0.6 renderer remains available for simple cuts, captions, basic style overlays, auto framing and optional local synthesized accents. These are utility overlays, not Studio animations. `python reelvariants/scripts/reelvariants.py PLAN --out NEW_FOLDER` (no Pillow needed for legacy cuts). The previous optional [YouTube metadata and highlights](reelvariants/references/youtube.md), [source permissions](reelvariants/references/rights.md) and [managed import/cleanup](reelvariants/references/jobs.md) remain for explicit authorized use only; local recordings are the primary workflow. No access-restriction bypass, automatic social posting, or protected music fetching. Managed cleanup sends only its own verified temporary downloaded copy to Trash after approval, never user originals.
+The v0.6 renderer remains available for simple cuts, captions, basic style overlays, auto framing and optional local synthesized accents. These are utility overlays, not Studio animations. `python reelvariants/scripts/reelvariants.py PLAN --out NEW_FOLDER` (no Pillow needed for legacy cuts). The [YouTube metadata and highlights](reelvariants/references/youtube.md), [source permissions](reelvariants/references/rights.md) and [managed import/cleanup](reelvariants/references/jobs.md) remain for explicit authorized use only; local recordings are the primary workflow. No access-restriction bypass, automatic social posting, or protected music fetching. Managed cleanup sends only its own verified temporary downloaded copy to Trash after approval, never user originals.
 
 ## Test and regenerate previews
 
