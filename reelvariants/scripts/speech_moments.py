@@ -123,10 +123,13 @@ def main(argv=None):
         lang=payload.get("language") if isinstance(payload,dict) else None
         rows=shortlist(words,meta["duration"],a.min_duration,a.max_duration,a.target)
         picks=choose(rows,a.count)
+        from edit_review import candidates as edit_candidates
+        review=edit_candidates(words)
         out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
         lines=[f"[{words[first]['start']:.2f}-{words[last]['end']:.2f}] "
                +" ".join(w["text"] for w in words[first:last+1]) for first,last,_ in sentences(words)]
         (out/"transcript.txt").write_text("\n".join(lines)+"\n",encoding="utf-8")
+        (out/"edit-review.json").write_text(json.dumps({"source_time":True,"auto_applied":False,"candidates":review},ensure_ascii=False,indent=2),encoding="utf-8")
         report={"requested":a.count,"selected":len(picks),"language":lang,
                 "note":"Structural shortlist only. Review the actual source and select coherent hook-context-payoff moments; no popularity forecast.",
                 "candidates":sorted(rows,key=lambda r:(-r["score"],r["start"]))[:120],"recommended":picks}
@@ -136,7 +139,7 @@ def main(argv=None):
             if "provenance" in provenance:provenance=provenance["provenance"]
             plan=make_clip_plan(source,picks,lang,provenance)
             (out/"plan.json").write_text(json.dumps(plan,ensure_ascii=False,indent=2),encoding="utf-8")
-        print(json.dumps({"selected":len(picks),"requested":a.count,"report":str(out/"moments.json"),"transcript":str(out/"transcript.txt"),
+        print(json.dumps({"selected":len(picks),"requested":a.count,"report":str(out/"moments.json"),"transcript":str(out/"transcript.txt"),"edit_review":str(out/"edit-review.json"),
                           "plan":str(out/"plan.json") if picks else None},ensure_ascii=True))
         return 0 if picks else 3
     except (OSError,ValueError,TypeError,KeyError) as exc:
