@@ -22,7 +22,20 @@
         "time": 2.8
       }
     ],
-    "mean_frame_difference": 31.32
+    "mean_frame_difference": 31.32,
+    "cover": "covers/camera-dolly-zoom.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/camera-dolly-zoom-0.jpg",
+        "time": 0.88
+      },
+      {
+        "file": "proof/camera-dolly-zoom-1.jpg",
+        "time": 2.8
+      }
+    ],
+    "card_description": "Vertigo camera: stable subject, shifting depth.",
+    "ru_description": "Эффект вертиго: меняется перспектива заднего плана."
   },
   {
     "id": "code-3d-extrude",
@@ -47,7 +60,20 @@
         "time": 5.6
       }
     ],
-    "mean_frame_difference": 7.09
+    "mean_frame_difference": 7.09,
+    "cover": "covers/code-3d-extrude.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/code-3d-extrude-0.jpg",
+        "time": 1.76
+      },
+      {
+        "file": "proof/code-3d-extrude-1.jpg",
+        "time": 5.6
+      }
+    ],
+    "card_description": "Illuminated code rotates on a solid 3D slab.",
+    "ru_description": "Подсвеченный код вращается на объёмной панели."
   },
   {
     "id": "code-particle-assemble",
@@ -72,7 +98,20 @@
         "time": 5.6
       }
     ],
-    "mean_frame_difference": 8.82
+    "mean_frame_difference": 8.82,
+    "cover": "covers/code-particle-assemble.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/code-particle-assemble-0.jpg",
+        "time": 1.76
+      },
+      {
+        "file": "proof/code-particle-assemble-1.jpg",
+        "time": 5.6
+      }
+    ],
+    "card_description": "Particles assemble into readable code.",
+    "ru_description": "Частицы собираются в читаемый код."
   },
   {
     "id": "gallery-tunnel",
@@ -97,7 +136,20 @@
         "time": 8.4
       }
     ],
-    "mean_frame_difference": 39.17
+    "mean_frame_difference": 39.17,
+    "cover": "covers/gallery-tunnel.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/gallery-tunnel-0.jpg",
+        "time": 2.64
+      },
+      {
+        "file": "proof/gallery-tunnel-1.jpg",
+        "time": 8.4
+      }
+    ],
+    "card_description": "Camera flies through a corridor of colorful panels.",
+    "ru_description": "Камера летит через тоннель цветных панелей."
   },
   {
     "id": "glass-hero",
@@ -122,7 +174,20 @@
         "time": 3.5
       }
     ],
-    "mean_frame_difference": 2.99
+    "mean_frame_difference": 2.99,
+    "cover": "covers/glass-hero.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/glass-hero-0.jpg",
+        "time": 1.1
+      },
+      {
+        "file": "proof/glass-hero-1.jpg",
+        "time": 3.5
+      }
+    ],
+    "card_description": "Rotating glass refracts a headline.",
+    "ru_description": "Вращающееся стекло преломляет заголовок."
   },
   {
     "id": "transitions-3d",
@@ -147,7 +212,20 @@
         "time": 5.2
       }
     ],
-    "mean_frame_difference": 105.35
+    "mean_frame_difference": 105.35,
+    "cover": "covers/transitions-3d.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/transitions-3d-0.jpg",
+        "time": 3.2
+      },
+      {
+        "file": "proof/transitions-3d-1.jpg",
+        "time": 5.2
+      }
+    ],
+    "card_description": "Perspective card flip between two scenes.",
+    "ru_description": "Объёмный переворот карточки между сценами."
   },
   {
     "id": "cuboid-carousel",
@@ -172,7 +250,20 @@
         "time": 4.67
       }
     ],
-    "mean_frame_difference": 13.26
+    "mean_frame_difference": 13.26,
+    "cover": "covers/cuboid-carousel.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/cuboid-carousel-cover-0.jpg",
+        "time": 0.8
+      },
+      {
+        "file": "proof/cuboid-carousel-cover-4.jpg",
+        "time": 5.6
+      }
+    ],
+    "card_description": "A series of solid cards turns through space.",
+    "ru_description": "Объёмные карточки поворачиваются в пространстве."
   },
   {
     "id": "orbit-card",
@@ -197,7 +288,20 @@
         "time": 7
       }
     ],
-    "mean_frame_difference": 2.17
+    "mean_frame_difference": 2.17,
+    "cover": "covers/orbit-card.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/orbit-card-cover-0.jpg",
+        "time": 1.2
+      },
+      {
+        "file": "proof/orbit-card-cover-3.jpg",
+        "time": 6.2
+      }
+    ],
+    "card_description": "A product card rotates under changing light.",
+    "ru_description": "Карточка продукта вращается в меняющемся свете."
   },
   {
     "id": "three-orbiting-cards",
@@ -224,7 +328,20 @@
         "time": 3.5
       }
     ],
-    "mean_frame_difference": 18.84
+    "mean_frame_difference": 18.84,
+    "cover": "covers/three-orbiting-cards.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/three-orbiting-cards-0.jpg",
+        "time": 1.1
+      },
+      {
+        "file": "proof/three-orbiting-cards-1.jpg",
+        "time": 3.5
+      }
+    ],
+    "card_description": "Colored cards orbit with visible depth.",
+    "ru_description": "Цветные карточки вращаются в объёмном пространстве."
   },
   {
     "id": "camera-rig-depth-stack",
@@ -251,7 +368,20 @@
         "time": 3.5
       }
     ],
-    "mean_frame_difference": 5.17
+    "mean_frame_difference": 5.17,
+    "cover": "covers/camera-rig-depth-stack.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/camera-rig-depth-stack-cover-0.jpg",
+        "time": 0.6
+      },
+      {
+        "file": "proof/camera-rig-depth-stack-cover-2.jpg",
+        "time": 2.3
+      }
+    ],
+    "card_description": "Layered cards with perspective and focus changes.",
+    "ru_description": "Слои карточек, перспектива и смена фокуса."
   },
   {
     "id": "caption-camera-follow",
@@ -278,7 +408,20 @@
         "time": 6.3
       }
     ],
-    "mean_frame_difference": 27.07
+    "mean_frame_difference": 27.07,
+    "cover": "covers/caption-camera-follow.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/caption-camera-follow-cover-0.jpg",
+        "time": 1.08
+      },
+      {
+        "file": "proof/caption-camera-follow-cover-2.jpg",
+        "time": 4.14
+      }
+    ],
+    "card_description": "Camera follows the animated words.",
+    "ru_description": "Камера следует за анимированными словами."
   },
   {
     "id": "caption-parallax-layers",
@@ -305,7 +448,20 @@
         "time": 5.6
       }
     ],
-    "mean_frame_difference": 14.22
+    "mean_frame_difference": 14.22,
+    "cover": "covers/caption-parallax-layers.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/caption-parallax-layers-cover-0.jpg",
+        "time": 0.96
+      },
+      {
+        "file": "proof/caption-parallax-layers-cover-4.jpg",
+        "time": 6.72
+      }
+    ],
+    "card_description": "Large editorial type moves between layers.",
+    "ru_description": "Крупная типографика движется между слоями."
   },
   {
     "id": "caption-particle-burst",
@@ -332,7 +488,20 @@
         "time": 1.76
       }
     ],
-    "mean_frame_difference": 3.94
+    "mean_frame_difference": 3.94,
+    "cover": "covers/caption-particle-burst.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/caption-particle-burst-cover-1.jpg",
+        "time": 2.4
+      },
+      {
+        "file": "proof/caption-particle-burst-cover-4.jpg",
+        "time": 6.72
+      }
+    ],
+    "card_description": "Words appear with colorful particle accents.",
+    "ru_description": "Слова появляются с акцентами из частиц."
   },
   {
     "id": "locked-nucleus-orbit",
@@ -359,7 +528,20 @@
         "time": 2.8
       }
     ],
-    "mean_frame_difference": 1.25
+    "mean_frame_difference": 1.25,
+    "cover": "covers/locked-nucleus-orbit.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/locked-nucleus-orbit-0.jpg",
+        "time": 0.88
+      },
+      {
+        "file": "proof/locked-nucleus-orbit-1.jpg",
+        "time": 2.8
+      }
+    ],
+    "card_description": "Labels orbit around a fixed central point.",
+    "ru_description": "Метки вращаются вокруг неподвижного центра."
   },
   {
     "id": "multi-device-splay",
@@ -386,7 +568,20 @@
         "time": 3.15
       }
     ],
-    "mean_frame_difference": 5.54
+    "mean_frame_difference": 5.54,
+    "cover": "covers/multi-device-splay.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/multi-device-splay-0.jpg",
+        "time": 0.99
+      },
+      {
+        "file": "proof/multi-device-splay-1.jpg",
+        "time": 3.15
+      }
+    ],
+    "card_description": "Multiple mobile screens unfold in perspective.",
+    "ru_description": "Несколько экранов раскрываются в перспективе."
   },
   {
     "id": "parallax-device-dive",
@@ -413,7 +608,20 @@
         "time": 3.15
       }
     ],
-    "mean_frame_difference": 1.05
+    "mean_frame_difference": 1.05,
+    "cover": "covers/parallax-device-dive.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/parallax-device-dive-cover-0.jpg",
+        "time": 0.54
+      },
+      {
+        "file": "proof/parallax-device-dive-cover-4.jpg",
+        "time": 3.78
+      }
+    ],
+    "card_description": "Camera dives into a mobile dashboard; fictional data.",
+    "ru_description": "Камера приближается к интерфейсу; числа демонстрационные."
   },
   {
     "id": "parallax-unzoom",
@@ -440,7 +648,20 @@
         "time": 4.2
       }
     ],
-    "mean_frame_difference": 86.26
+    "mean_frame_difference": 86.26,
+    "cover": "covers/parallax-unzoom.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/parallax-unzoom-cover-2.jpg",
+        "time": 2.76
+      },
+      {
+        "file": "proof/parallax-unzoom-cover-3.jpg",
+        "time": 3.72
+      }
+    ],
+    "card_description": "Pull back to reveal a colorful tiled mosaic.",
+    "ru_description": "Отъезд камеры раскрывает цветную мозаику."
   },
   {
     "id": "perspective-marquee",
@@ -467,7 +688,20 @@
         "time": 3.5
       }
     ],
-    "mean_frame_difference": 12.65
+    "mean_frame_difference": 12.65,
+    "cover": "covers/perspective-marquee.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/perspective-marquee-0.jpg",
+        "time": 1.1
+      },
+      {
+        "file": "proof/perspective-marquee-1.jpg",
+        "time": 3.5
+      }
+    ],
+    "card_description": "Scrolling text labels in perspective.",
+    "ru_description": "Движущиеся текстовые метки в перспективе."
   },
   {
     "id": "particle-text-dissolve",
@@ -494,7 +728,20 @@
         "time": 2.8
       }
     ],
-    "mean_frame_difference": 5.81
+    "mean_frame_difference": 5.81,
+    "cover": "covers/particle-text-dissolve.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/particle-text-dissolve-0.jpg",
+        "time": 0.88
+      },
+      {
+        "file": "proof/particle-text-dissolve-1.jpg",
+        "time": 2.8
+      }
+    ],
+    "card_description": "Text resolves from particles and dissolves.",
+    "ru_description": "Текст собирается из частиц и распадается."
   },
   {
     "id": "gallery-tunnel-portrait",
@@ -520,7 +767,20 @@
         "time": 8.4
       }
     ],
-    "mean_frame_difference": 43.0
+    "mean_frame_difference": 43.0,
+    "cover": "covers/gallery-tunnel-portrait.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/gallery-tunnel-portrait-0.jpg",
+        "time": 2.64
+      },
+      {
+        "file": "proof/gallery-tunnel-portrait-1.jpg",
+        "time": 8.4
+      }
+    ],
+    "card_description": "Camera flies through a corridor of colorful panels.",
+    "ru_description": "Камера летит через тоннель цветных панелей."
   },
   {
     "id": "code-3d-extrude-portrait",
@@ -546,7 +806,20 @@
         "time": 5.6
       }
     ],
-    "mean_frame_difference": 1.95
+    "mean_frame_difference": 1.95,
+    "cover": "covers/code-3d-extrude-portrait.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/code-3d-extrude-portrait-0.jpg",
+        "time": 1.76
+      },
+      {
+        "file": "proof/code-3d-extrude-portrait-1.jpg",
+        "time": 5.6
+      }
+    ],
+    "card_description": "Illuminated code rotates on a solid 3D slab.",
+    "ru_description": "Подсвеченный код вращается на объёмной панели."
   },
   {
     "id": "code-particle-assemble-portrait",
@@ -572,7 +845,20 @@
         "time": 5.6
       }
     ],
-    "mean_frame_difference": 3.91
+    "mean_frame_difference": 3.91,
+    "cover": "covers/code-particle-assemble-portrait.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/code-particle-assemble-portrait-0.jpg",
+        "time": 1.76
+      },
+      {
+        "file": "proof/code-particle-assemble-portrait-1.jpg",
+        "time": 5.6
+      }
+    ],
+    "card_description": "Particles assemble into readable code.",
+    "ru_description": "Частицы собираются в читаемый код."
   },
   {
     "id": "glass-hero-portrait",
@@ -598,7 +884,20 @@
         "time": 3.5
       }
     ],
-    "mean_frame_difference": 5.24
+    "mean_frame_difference": 5.24,
+    "cover": "covers/glass-hero-portrait.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/glass-hero-portrait-0.jpg",
+        "time": 1.1
+      },
+      {
+        "file": "proof/glass-hero-portrait-1.jpg",
+        "time": 3.5
+      }
+    ],
+    "card_description": "Rotating glass refracts a headline.",
+    "ru_description": "Вращающееся стекло преломляет заголовок."
   },
   {
     "id": "glass-shard-title",
@@ -623,7 +922,20 @@
         "time": 3.5
       }
     ],
-    "mean_frame_difference": 16.31
+    "mean_frame_difference": 16.31,
+    "cover": "covers/glass-shard-title.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/glass-shard-title-cover-0.jpg",
+        "time": 1.459
+      },
+      {
+        "file": "proof/glass-shard-title-cover-1.jpg",
+        "time": 3.648
+      }
+    ],
+    "card_description": "Faceted glass fragments assemble into a title.",
+    "ru_description": "Грани стекла собираются в объёмный заголовок."
   },
   {
     "id": "glass-shard-title-portrait",
@@ -649,6 +961,19 @@
         "time": 3.5
       }
     ],
-    "mean_frame_difference": 2.84
+    "mean_frame_difference": 2.84,
+    "cover": "covers/glass-shard-title-portrait.jpg",
+    "cover_frames": [
+      {
+        "file": "proof/glass-shard-title-portrait-0.jpg",
+        "time": 1.4
+      },
+      {
+        "file": "proof/glass-shard-title-portrait-1.jpg",
+        "time": 3.5
+      }
+    ],
+    "card_description": "Faceted glass fragments assemble into a title.",
+    "ru_description": "Грани стекла собираются в объёмный заголовок."
   }
 ]

@@ -2,7 +2,7 @@
 
 Editable, reviewed HyperFrames blocks and components, not 25 finished montage styles. Source: heygen-com/hyperframes at dd3cad82e8b3625393120dd23892e1a701e5acb1 (Apache-2.0). Original notices retained. ReelVariants localized code dependencies, created portrait hosts/aspect remaps, replaced an example brand label, and rendered the proof frames. Install fetches only the listed pinned nonmusical source dependencies and assets, with SHA-256 verification. No remote media is loaded during local scene evaluation.
 
-Open Gallery.html for actual sampled frames. On Windows run Open-3D-Gallery.cmd for the interactive, local-only gallery; select the scene then play/seek. Do not open 20 WebGL scenes concurrently. Use Edge/Chromium for the optional renderer:
+Open Gallery.html for all 25 real-frame covers. Each displays full frames and an explicitly labelled enlarged detail from the actual example. The catalog lists the source paths and seek times for these frames. On Windows run Open-3D-Gallery.cmd for the interactive, local-only gallery; select the scene then play/seek. Do not open 20 WebGL scenes concurrently. Use Edge/Chromium for the optional renderer:
 
     node render.mjs glass-shard-title-portrait --out new.mp4 --fps 24 --scale 0.5 --start 0 --duration 4
 

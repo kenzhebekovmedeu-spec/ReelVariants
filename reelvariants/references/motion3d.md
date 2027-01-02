@@ -13,7 +13,7 @@ The default folder is Desktop/ReelVariants 3D Library. Use an explicit alternati
 
 `python scripts/motion3d.py` lists 25 entries: 20 distinct effects with 5 additional aspect adaptations, 10 portrait entries and 13 WebGL entries (including portrait alternatives). All 25 initialized and changed visibly at two timecodes on Windows with the local Chromium/Edge runtime, with no page exceptions or nonlocal network requests. Two portrait effects were also rendered and decoded to MP4. This validates the provided examples, not arbitrary custom content.
 
-Open Gallery.html to compare still frames; run Open-3D-Gallery.cmd or python preview_server.py for live timeline playback. The local-only server binds to 127.0.0.1; close it after browsing.
+The main offline Studio gallery now includes all 25 real-frame cover JPEGs, with Studio styles and motion inserts distinguished. Open Gallery.html in the optional pack to compare the covers; run Open-3D-Gallery.cmd or python preview_server.py for live timeline playback. Refresh an existing matching library with `python scripts/motion3d.py --refresh-gallery "PATH_TO_LIBRARY"` (no new dependency download; source animations are untouched). The local-only server binds to 127.0.0.1; close it after browsing.
 
 ## Select by purpose
 

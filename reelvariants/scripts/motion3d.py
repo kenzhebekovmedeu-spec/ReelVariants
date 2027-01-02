@@ -77,12 +77,13 @@ def obtain(item,root,cache):
 def gallery(root):
     catalog=rows(root);cards=[]
     for r in catalog:
-        img=r["preview"][1]["file"];alternate=r["preview"][0]["file"]
+        cover=html.escape(r["cover"],quote=True)
         title=html.escape(r["ru_title"]); kind=html.escape(r["kind"]); slug=html.escape(r["id"])
-        cards.append(f'<article data-format="{r["width"]}x{r["height"]}" data-kind="{kind}"><div class="pair"><img src="{alternate}" alt="Early frame"><img src="{img}" alt="Later frame"></div><section><b>{title}</b><p>{kind} · {r["width"]}×{r["height"]} · {r["duration"]:.1f}s</p><code>{slug}</code><button data-id="{slug}">Смотреть движение</button></section></article>')
+        desc=html.escape(r["ru_description"])
+        cards.append(f'<article data-format="{r["width"]}x{r["height"]}" data-kind="{kind}"><a class="cover" href="{cover}" target="_blank" rel="noopener"><img src="{cover}" alt="{title}" loading="lazy"></a><section><b>{title}</b><p>{kind} · {r["width"]}×{r["height"]} · {r["duration"]:.1f}s</p><p>{desc}</p><code>{slug}</code><button data-id="{slug}">Смотреть анимацию</button></section></article>')
     data=json.dumps(catalog,ensure_ascii=False).replace("<","\\u003c")
     page="""<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ReelVariants 3D Motion Library</title>
-<style>*{box-sizing:border-box}body{margin:0;padding:32px;background:#111824;color:#ecf1f5;font:16px system-ui;max-width:1440px;margin:auto}h1{font-size:42px;letter-spacing:-1.5px;margin:8px 0}p{color:#acbac7;line-height:1.5}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}article{background:#202d3b;border:1px solid #34485c;border-radius:12px;overflow:hidden}section{padding:16px}button,select{background:#b9f47b;color:#14291e;border:none;padding:11px 14px;border-radius:7px;margin:6px 5px 6px 0;cursor:pointer;font:600 14px system-ui}code{display:block;color:#b9f47b;overflow-wrap:anywhere}b{font-size:20px}.pair{display:flex;align-items:center;background:#0a1019;height:185px;gap:4px;padding:4px}.pair img{width:50%;height:100%;object-fit:contain}dialog{background:#182330;color:#fff;border:1px solid #40586b;border-radius:12px;width:min(95vw,1000px);padding:16px}dialog::backdrop{background:#000b}#screen{position:relative;width:100%;height:min(65vh,650px);background:#07090e;overflow:hidden}iframe{border:0;position:absolute;transform-origin:top left}input{width:75%}small{color:#b6c5d0}</style>
+<style>*{box-sizing:border-box}body{margin:0;padding:32px;background:#111824;color:#ecf1f5;font:16px system-ui;max-width:1440px;margin:auto}h1{font-size:42px;letter-spacing:-1.5px;margin:8px 0}p{color:#acbac7;line-height:1.5}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}article{background:#202d3b;border:1px solid #34485c;border-radius:12px;overflow:hidden}section{padding:16px}button,select{background:#b9f47b;color:#14291e;border:none;padding:11px 14px;border-radius:7px;margin:6px 5px 6px 0;cursor:pointer;font:600 14px system-ui}code{display:block;color:#b9f47b;overflow-wrap:anywhere}b{font-size:20px}.cover{display:block}.cover img{display:block;width:100%;aspect-ratio:8/5;object-fit:contain;background:#111923}.cover:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #b9f47b;outline-offset:2px}dialog{background:#182330;color:#fff;border:1px solid #40586b;border-radius:12px;width:min(95vw,1000px);padding:16px}dialog::backdrop{background:#000b}#screen{position:relative;width:100%;height:min(65vh,650px);background:#07090e;overflow:hidden}iframe{border:0;position:absolute;transform-origin:top left}input{width:75%}small{color:#b6c5d0}</style>
 <header><small>REELVARIANTS / MOTION LAB</small><h1>3D Motion Library</h1><p>25 проверенных анимационных заготовок, включая 10 вертикальных. Два реальных кадра каждой сцены. Для живого просмотра запусти Open-3D-Gallery.cmd. Демонстрационные числа и слова заменяй своими.</p><label>Формат: <select id="filter"><option value="all">Все</option><option value="1080x1920">9:16</option><option value="1920x1080">16:9</option><option value="webgl">WebGL / Three.js</option></select></label></header>
 <main>"""+''.join(cards)+"""</main><dialog id="modal"><button id="close">Закрыть</button><strong id="title"></strong><div id="screen"><iframe id="frame" sandbox="allow-scripts allow-same-origin"></iframe></div><button id="play">▶ / ❚❚</button><input id="seek" type="range" min="0" max="5" step=".02" value="0"><span id="time"></span></dialog>
 <script>const C="""+data+""";const modal=document.querySelector('#modal'),frame=document.querySelector('#frame'),screen=document.querySelector('#screen'),seek=document.querySelector('#seek');let active=null,tl=null,playing=false,last=0;function fit(){if(!active)return;let s=Math.min(screen.clientWidth/active.width,screen.clientHeight/active.height);frame.style.width=active.width+'px';frame.style.height=active.height+'px';frame.style.transform='scale('+s+')';frame.style.left=(screen.clientWidth-active.width*s)/2+'px';frame.style.top=(screen.clientHeight-active.height*s)/2+'px';}window.addEventListener('resize',fit);function at(t){if(!tl)return;tl.pause();tl.totalTime(t,false);seek.value=t;document.querySelector('#time').textContent=t.toFixed(1)+'s';}function tick(now){if(playing&&tl){if(last&&now-last>33){let t=Number(seek.value)+(now-last)/1000;at(t>Number(seek.max)?0:t);last=now;}else if(!last)last=now;}requestAnimationFrame(tick);}requestAnimationFrame(tick);
@@ -108,15 +109,37 @@ def install(target,cache=None):
     return target
 
 
-def verify(root):
+def verify(root, include_covers=True):
     root=root.resolve()
     for x in manifest():
         p=safe_path(root,x["path"])
         if not p.is_file() or sha(p.read_bytes())!=x["sha256"]:raise ValueError("Missing or mismatched file: "+x["path"])
     for r in rows():
-        for rel in [r["source"],*[p["file"] for p in r["preview"]]]:
+        files=[r["source"],*[p["file"] for p in r["preview"]]]
+        if include_covers:files += [r["cover"],*[p["file"] for p in r["cover_frames"]]]
+        for rel in files:
             if not safe_path(root,rel).is_file():raise ValueError("Missing template or preview: "+rel)
     return len(rows())
+
+
+def refresh_gallery(root):
+    """Refresh generated preview assets of an installed, matching source pack."""
+    root=root.resolve()
+    if not root.is_dir():raise ValueError("Install the library before refreshing it.")
+    verify(root,include_covers=False)
+    old=rows(root);new=rows()
+    if [(r["id"],r["source"]) for r in old]!=[(r["id"],r["source"]) for r in new]:
+        raise ValueError("Different template catalog; choose a new install folder.")
+    # Only bundled generated previews and metadata. Source HTML and deps stay untouched.
+    for r in new:
+        for rel in [r["cover"],*[x["file"] for x in r["cover_frames"]]]:
+            src=safe_path(BUNDLE,rel);dest=safe_path(root,rel)
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            if not dest.exists() or dest.read_bytes()!=src.read_bytes():
+                shutil.copyfile(src,dest)
+    shutil.copyfile(BUNDLE/"catalog.json",root/"catalog.json")
+    gallery(root)
+    return verify(root)
 
 
 def main():
@@ -124,10 +147,12 @@ def main():
     p.add_argument("--install",nargs="?",const=str(Path.home()/"Desktop/ReelVariants 3D Library"),type=Path)
     p.add_argument("--cache",type=Path,help="Optional pre-fetched exact dependency bytes.")
     p.add_argument("--verify",type=Path)
+    p.add_argument("--refresh-gallery",type=Path,help="Refresh covers and Gallery.html in a matching installed pack.")
     a=p.parse_args()
     try:
         if a.install:
             out=install(a.install,a.cache); print(f"Installed {verify(out)} motion templates at {out}")
+        elif a.refresh_gallery:print(f"Updated the picture gallery for {refresh_gallery(a.refresh_gallery)} motion templates.")
         elif a.verify:print(f"Verified {verify(a.verify)} motion templates.")
         else:print(json.dumps(rows(),ensure_ascii=False,indent=2))
         return 0

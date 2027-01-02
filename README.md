@@ -4,6 +4,32 @@
 
 ReelVariants is an open-source local editing toolkit and Agent Skill. Give it your own footage or an authorized source link; the agent reviews the speech, proposes real rendered templates, follows your selection and assembles different short-form edits. It preserves narration, cuts filler, fills a vertical canvas and exports checked MP4s. No second paid service is required.
 
+## v0.11 - Picture-first template library
+
+See all 29 real-frame covers before editing, with four complete Studio templates and 25 separate reusable motion inserts. Every cover is built from actual rendered frames; enlarged details are explicitly marked, not AI-generated marketing mockups. Open the offline gallery to filter by Studio, motion inserts, 9:16, 16:9 or WebGL, search names/IDs, play the four genuine MP4 previews and copy the selected template IDs into your agent chat.
+
+| Archive Journey | Editorial Cutout | Field Dossier | Expert Interface |
+| --- | --- | --- | --- |
+| ![Archive Journey](reelvariants/assets/previews/covers/paper-archive.jpg) | ![Editorial Cutout](reelvariants/assets/previews/covers/paper-editorial.jpg) | ![Field Dossier](reelvariants/assets/previews/covers/paper-dossier.jpg) | ![Expert Interface](reelvariants/assets/previews/covers/expert-interface.jpg) |
+
+| Glass Shard Title (portrait) | Gallery Tunnel (portrait) | Device Dive |
+| --- | --- | --- |
+| ![Glass Shard](reelvariants/assets/motion3d/covers/glass-shard-title-portrait.jpg) | ![Gallery Tunnel](reelvariants/assets/motion3d/covers/gallery-tunnel-portrait.jpg) | ![Device Dive](reelvariants/assets/motion3d/covers/parallax-device-dive.jpg) |
+
+[Browse all 25 motion covers](reelvariants/assets/motion3d/covers/).
+
+```sh
+python reelvariants/scripts/documentary_templates.py --gallery my-template-gallery --lang en
+```
+
+Open `my-template-gallery/index.html`. No extra network or runtime installation is needed to browse/select. To update an already installed optional 3D library without reinstalling its dependencies:
+
+```sh
+python reelvariants/scripts/motion3d.py --refresh-gallery "PATH_TO_LIBRARY"
+```
+
+The 25 motion inserts remain source animations rather than complete montage styles. Cover art shows only observed output; demo interface numbers are fictional.
+
 ## v0.10 - Optional 3D Motion Library
 
 Install 25 editable and browser-verified motion source variants, including 10 native portrait examples and 13 WebGL variants. The optional pack covers 3D camera fly-throughs, glass shards and refraction, rotating cards, code extrusions, device dives, particles and perspective transitions. Source from the pinned official HyperFrames registry, with independent portrait adaptations and actual preview frames. No extra subscription is required; the default Studio engine still has no browser dependency.
@@ -97,6 +123,7 @@ The v0.6 renderer remains available for simple cuts, captions, basic style overl
 uv run --no-project --with pillow python -m unittest discover -s tests -v
 uv run --no-project --with pillow python examples/make_documentary_previews.py --out demo/regenerated-previews
 uv run --no-project --with pillow python examples/make_expert_preview.py --out demo/regenerated-previews
+uv run --no-project --with pillow python examples/make_template_covers.py
 ```
 
 Tests exercise plan validation and scene timing, independent compositing, asset IDs, caption guards, highlight/framing logic and real FFmpeg exports. Do not commit private footage, reference clips, credentials or your exports. See [quality constraints](CONSTRAINTS.md).
