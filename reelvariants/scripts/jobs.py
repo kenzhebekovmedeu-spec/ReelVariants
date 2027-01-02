@@ -13,7 +13,8 @@ from datetime import datetime
 from pathlib import Path
 
 from reelvariants import VIDEO_SUFFIXES, probe, run
-from youtube_sources import youtube_id
+from youtube_sources import youtube_id, resolve, DEFAULT_REGISTRY
+from direct_sources import direct_url, download_direct
 from rights import check, DEFAULT_GRANTS
 
 DEFAULT_JOBS = Path.home() / ".reelvariants" / "jobs"
@@ -73,7 +74,7 @@ def fetch_command(url, folder, audio_mode):
             "--no-overwrites","--no-progress","--restrict-filenames","--max-filesize","2G","--socket-timeout","15","--retries","2","--fragment-retries","2",
             "--format",fmt,"--merge-output-format","mp4","--output",str(folder/"source.%(ext)s"),"--",canonical]
 
-def fetch(url, jobs_root, out_root, audio_mode, authorized, speech_confirmed):
+def fetch(url, jobs_root, out_root, audio_mode, authorized, speech_confirmed, provenance=None):
     if not authorized:
         raise ValueError("Confirm that downloading and editing this exact video is permitted before fetching.")
     if audio_mode == "original-speech" and not speech_confirmed:
@@ -91,9 +92,48 @@ def fetch(url, jobs_root, out_root, audio_mode, authorized, speech_confirmed):
         if audio_mode == "visual-only" and meta["audio"]:
             raise ValueError("Visual-only import unexpectedly contains audio; do not use it.")
         canonical = "https://www.youtube.com/watch?v="+youtube_id(url)
-        return write_job(ident,folder,output,file,"authorized_youtube_download",{"source_url":canonical,"audio_mode":audio_mode})
+        return write_job(ident,folder,output,file,"authorized_youtube_download",{**(provenance or {}),"source_url":canonical,"audio_mode":audio_mode})
     except Exception:
         print(f"Import incomplete; files retained for inspection in {folder}. No automatic deletion.",file=sys.stderr)
+        raise
+
+def prepare(source,jobs_root,out_root,audio_mode="visual-only",authorized=False,speech_confirmed=False,
+            silent_confirmed=False,registry=DEFAULT_REGISTRY,grants=DEFAULT_GRANTS):
+    """One source entry point: registered local copy, authorized URL, or local file."""
+    if not isinstance(source,str) or not source.strip():raise ValueError("Supply a video file or URL.")
+    if not source.startswith(("http://","https://")):
+        return stage(Path(source),jobs_root,out_root)
+    if audio_mode not in {"visual-only","original-speech"}:raise ValueError("Unknown audio mode.")
+    try:ident=youtube_id(source)
+    except ValueError:ident=None
+    if ident:
+        found=resolve(source,registry)
+        if found["status"]=="ready":
+            return stage(Path(found["source"]),jobs_root,out_root,{"source_url":found["url"],"import":"registered-local"})
+        provenance={}
+        if not authorized:
+            decision=check(source,grants)
+            if not decision["download_preapproved_for_public_originals"]:
+                return {"status":"needs_source_permission","source_url":found["url"],
+                        "message":decision["message"],"author":decision.get("author"),"title":decision.get("title")}
+            authorized=True
+            provenance={k:decision[k] for k in ("author","title","channel_id","license") if decision.get(k)}
+        return fetch(source,jobs_root,out_root,audio_mode,authorized,speech_confirmed,provenance)
+    _,public_link=direct_url(source)
+    if not authorized:raise ValueError("Confirm permission to download and edit this direct video.")
+    if audio_mode=="visual-only" and not silent_confirmed:
+        raise ValueError("Direct file visual-only mode requires confirmation that the file itself has no audio track.")
+    if audio_mode=="original-speech" and not speech_confirmed:
+        raise ValueError("Confirm the source is original/authorized speech without protected music.")
+    ident,folder,output=make_job(jobs_root,out_root)
+    try:
+        file=download_direct(source,folder)
+        meta=probe(file)
+        if audio_mode=="visual-only" and meta["audio"]:
+            raise ValueError("Direct file has an audio stream despite visual-only confirmation; do not use it.")
+        return write_job(ident,folder,output,file,"authorized_direct_download",{"source_url":public_link,"audio_mode":audio_mode})
+    except Exception:
+        print(f"Import incomplete; working files retained in {folder}. No automatic deletion.",file=sys.stderr)
         raise
 
 def read_job(ident, jobs_root):
@@ -107,7 +147,7 @@ def read_job(ident, jobs_root):
     if p.is_symlink() or p.resolve(strict=True).parent != folder:
         raise ValueError("Invalid job record.")
     data = json.loads(p.read_text(encoding="utf-8"))
-    if data.get("id") != ident or data.get("origin") not in {"local_working_copy","authorized_youtube_download"}:
+    if data.get("id") != ident or data.get("origin") not in {"local_working_copy","authorized_youtube_download","authorized_direct_download"}:
         raise ValueError("Job record does not identify a managed working copy.")
     path = folder / data["source"]
     if path.name != data["source"] or path.stem != "source" or path.suffix.lower() not in VIDEO_SUFFIXES or path.is_symlink() or path.resolve().parent != folder:
@@ -180,6 +220,12 @@ def main(argv=None):
     f.add_argument("--speech-confirmed",action="store_true")
     f.add_argument("--use-saved-permissions",action="store_true")
     f.add_argument("--permissions-registry",type=Path,default=DEFAULT_GRANTS)
+    q=sp.add_parser("prepare");q.add_argument("source")
+    q.add_argument("--authorized",action="store_true")
+    q.add_argument("--audio",choices=["visual-only","original-speech"],default="visual-only")
+    q.add_argument("--speech-confirmed",action="store_true");q.add_argument("--silent-confirmed",action="store_true")
+    q.add_argument("--registry",type=Path,default=DEFAULT_REGISTRY)
+    q.add_argument("--permissions-registry",type=Path,default=DEFAULT_GRANTS)
     s=sp.add_parser("stage"); s.add_argument("file",type=Path)
     c=sp.add_parser("finish"); c.add_argument("id"); c.add_argument("--approved",action="store_true"); c.add_argument("--expected",type=int,default=3)
     args=p.parse_args(argv)
@@ -192,11 +238,13 @@ def main(argv=None):
                     raise ValueError(decision["message"])
                 authorized=True
             result=fetch(args.url,args.jobs_root,args.out_root,args.audio,authorized,args.speech_confirmed)
+        elif args.command=="prepare":
+            result=prepare(args.source,args.jobs_root,args.out_root,args.audio,args.authorized,args.speech_confirmed,args.silent_confirmed,args.registry,args.permissions_registry)
         elif args.command=="stage":
             result=stage(args.file,args.jobs_root,args.out_root)
         else:
             result=finish(args.id,args.jobs_root,args.approved,args.expected)
-        print(json.dumps(result,indent=2,ensure_ascii=True)); return 0
+        print(json.dumps(result,indent=2,ensure_ascii=True)); return 3 if result.get("status")=="needs_source_permission" else 0
     except (OSError,ValueError,KeyError,TypeError,subprocess.CalledProcessError) as exc:
         print(f"ReelVariants: {exc}",file=sys.stderr); return 2
 
