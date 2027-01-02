@@ -4,6 +4,17 @@
 
 ReelVariants is an open-source local editing toolkit and Agent Skill. Give it your own footage or an authorized source link; the agent reviews the speech, proposes real rendered templates, follows your selection and assembles different short-form edits. It preserves narration, cuts filler, fills a vertical canvas and exports checked MP4s. No second paid service is required.
 
+## v0.12 - Kinetic Pulse
+
+A fifth complete Studio montage style: original, punchy typography, independently projected 3D objects/rings, moving depth planes, contrasting visual sequences and animated faceted shards, with three color palettes. Five native scene types run locally on the same Pillow/FFmpeg engine; a sixth type accepts an already rendered, checked silent portrait motion insert (including a customized scene from the optional 3D library). Narration remains separate, and the agent authors meaningful, phrase-timed scenes from the actual source rather than automatically applying one filter.
+
+| Kinetic Pulse |
+| --- |
+| ![Kinetic Pulse real cover](reelvariants/assets/previews/covers/kinetic-pulse.jpg) |
+| [Watch the rendered 17-second silent sample](reelvariants/assets/previews/kinetic-pulse.mp4) |
+
+[Read the scene schema](reelvariants/references/kinetic-motion.md). The selectable gallery now has five complete edit styles and 25 motion inserts (30 cards). The light native renderer works without the optional browser or a paid model.
+
 ## v0.11 - Picture-first template library
 
 See all 29 real-frame covers before editing, with four complete Studio templates and 25 separate reusable motion inserts. Every cover is built from actual rendered frames; enlarged details are explicitly marked, not AI-generated marketing mockups. Open the offline gallery to filter by Studio, motion inserts, 9:16, 16:9 or WebGL, search names/IDs, play the four genuine MP4 previews and copy the selected template IDs into your agent chat.
@@ -123,6 +134,7 @@ The v0.6 renderer remains available for simple cuts, captions, basic style overl
 uv run --no-project --with pillow python -m unittest discover -s tests -v
 uv run --no-project --with pillow python examples/make_documentary_previews.py --out demo/regenerated-previews
 uv run --no-project --with pillow python examples/make_expert_preview.py --out demo/regenerated-previews
+uv run --no-project --with pillow python examples/make_kinetic_preview.py --out demo/regenerated-previews
 uv run --no-project --with pillow python examples/make_template_covers.py
 ```
 

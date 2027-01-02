@@ -45,6 +45,7 @@ STUDIO={
     "paper-editorial": ("Editorial Cutout","Paper Documentary","Bold editorial compositions and moving cutouts","#ff777d",(.12,.4,.7)),
     "paper-dossier": ("Field Dossier","Paper Documentary","Cartographic grids, evidence and annotations","#91c7ac",(.12,.4,.7)),
     "expert-interface": ("Expert Interface","Expert Motion","Animated interfaces, processes and devices","#c3ed87",(.12,.4,.85)),
+    "kinetic-pulse": ("Kinetic Pulse","Kinetic Motion","Impact type, luminous 3D shapes and moving depth","#dcff62",(.15,.34,.95)),
 }
 
 def font(size,bold=False):
@@ -117,8 +118,9 @@ def motion_covers():
         for x in r["cover_frames"]:
             with Image.open(MOTION/x["file"]) as im:frames.append((im.copy(),x["time"]))
         make_cover(MOTION/r["cover"],r["title"],genre,subtitle,accent,fmt,frames,"Motion insert")
-def studio_covers():
+def studio_covers(selected=None):
     for slug,(title,genre,subtitle,accent,positions) in STUDIO.items():
+        if selected is not None and slug not in selected:continue
         p=PREVIEWS/(slug+".mp4")
         duration=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=nw=1:nk=1",str(p)]))
         frames=[]
@@ -133,4 +135,4 @@ def studio_covers():
 if __name__=="__main__":
     motion_covers()
     studio_covers()
-    print("29 real-frame covers generated.")
+    print("30 real-frame covers generated.")

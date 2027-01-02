@@ -68,11 +68,15 @@ ID = re.compile(r"^[a-z][a-z0-9-]{0,47}$")
 def catalog():
     rows = []
     from expert_templates import ID as expert_id, SPEC as expert_spec, KINDS as expert_kinds
-    for slug, spec in {**TEMPLATES,expert_id:expert_spec}.items():
+    from kinetic_templates import ID as kinetic_id, SPEC as kinetic_spec, KINDS as kinetic_kinds
+    styles={kinetic_id:kinetic_spec,expert_id:expert_spec,**TEMPLATES}
+    families={expert_id:("Expert Motion",expert_kinds),kinetic_id:("Kinetic Motion",kinetic_kinds)}
+    for slug, spec in styles.items():
         preview = ROOT / "assets" / "previews" / (slug + ".mp4")
         poster = preview.with_suffix(".jpg")
         cover = preview.parent / "covers" / (slug + ".jpg")
-        rows.append({"id": slug, "collection":"Expert Motion" if slug==expert_id else "Paper Documentary", "scene_kinds":list(expert_kinds) if slug==expert_id else list(SCENES), **spec, "preview": str(preview) if preview.is_file() else None,
+        family,kinds=families.get(slug,("Paper Documentary",SCENES))
+        rows.append({"id": slug, "collection":family, "scene_kinds":list(kinds), **spec, "preview": str(preview) if preview.is_file() else None,
                      "poster": str(poster) if poster.is_file() else None, "cover": str(cover) if cover.is_file() else None, "ready": preview.is_file() and poster.is_file() and cover.is_file()})
     return rows
 

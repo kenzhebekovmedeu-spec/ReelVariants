@@ -33,24 +33,24 @@ class TemplateCoverTests(unittest.TestCase):
                 self.assertLessEqual(p["time"],r["duration"]+.001)
                 with Image.open(motion.BUNDLE/p["file"]) as im:
                     im.load();self.assertEqual(im.size,(r["width"]//2,r["height"]//2))
-        self.assertEqual(len(ids),29)
-        self.assertEqual(len(set(ids)),29)
+        self.assertEqual(len(ids),30)
+        self.assertEqual(len(set(ids)),30)
 
     def test_picture_first_gallery_copies_every_card(self):
         with tempfile.TemporaryDirectory() as d:
             out=Path(d)/"catalog"
             page=dt.make_gallery(out,"tech","ru")
             parser=GalleryHTML();parser.feed(page.read_text(encoding="utf8"))
-            self.assertEqual(parser.groups.count("studio"),4)
+            self.assertEqual(parser.groups.count("studio"),5)
             self.assertEqual(parser.groups.count("motion"),25)
             self.assertEqual(set(parser.choices),{r["id"] for r in dt.catalog()}|{r["id"] for r in motion.rows()})
-            self.assertEqual(len(list((out/"covers").glob("*.jpg"))),29)
+            self.assertEqual(len(list((out/"covers").glob("*.jpg"))),30)
             for name in parser.images:self.assertTrue((out/name).is_file())
             for row in dt.catalog():
                 self.assertEqual((out/"covers"/(row["id"]+".jpg")).read_bytes(),Path(row["cover"]).read_bytes())
             for row in motion.rows():
                 self.assertEqual((out/"covers"/(row["id"]+".jpg")).read_bytes(),(motion.BUNDLE/row["cover"]).read_bytes())
-            self.assertEqual(len(list(out.glob("*.mp4"))),4)
+            self.assertEqual(len(list(out.glob("*.mp4"))),5)
             with self.assertRaises(ValueError):dt.make_gallery(out,"tech","ru")
 
     def test_live_gallery_links_every_cover(self):
