@@ -1,0 +1,654 @@
+[
+  {
+    "id": "camera-dolly-zoom",
+    "type": "block",
+    "source": "blocks/camera-dolly-zoom/index.html",
+    "upstream": "registry/blocks/camera-dolly-zoom",
+    "title": "Dolly Zoom (Vertigo Shot)",
+    "description": "Camera tracks toward or away from the subject while the field of view changes the opposite way, so the subject holds its frame size while the background collapses behind it or rushes in. Focal length is solved from dolly distance every frame against d * tan(FOV/2) = const, not keyframed beside it. Requires depth: the subject sits on the z = 0 plane and the content behind it must be layered or genuinely 3D (translateZ at two or more distinct depths) -- a flat element gains nothing from this move.",
+    "width": 1920,
+    "height": 1080,
+    "duration": 4.0,
+    "status": "browser-verified",
+    "ru_title": "Долли-зум / вертиго",
+    "kind": "Animation / perspective",
+    "preview": [
+      {
+        "file": "proof/camera-dolly-zoom-0.jpg",
+        "time": 0.88
+      },
+      {
+        "file": "proof/camera-dolly-zoom-1.jpg",
+        "time": 2.8
+      }
+    ],
+    "mean_frame_difference": 31.32
+  },
+  {
+    "id": "code-3d-extrude",
+    "type": "block",
+    "source": "blocks/code-3d-extrude/index.html",
+    "upstream": "registry/blocks/code-3d-extrude",
+    "title": "Code 3D Extrude",
+    "description": "Syntax-highlighted code on a lit, beveled 3D slab that rotates through real space and settles to a readable rest — true WebGL depth and lighting, not a 2D transform.",
+    "width": 1920,
+    "height": 1080,
+    "duration": 8.0,
+    "status": "browser-verified",
+    "ru_title": "Объёмный поворот панели",
+    "kind": "WebGL / Three.js",
+    "preview": [
+      {
+        "file": "proof/code-3d-extrude-0.jpg",
+        "time": 1.76
+      },
+      {
+        "file": "proof/code-3d-extrude-1.jpg",
+        "time": 5.6
+      }
+    ],
+    "mean_frame_difference": 7.09
+  },
+  {
+    "id": "code-particle-assemble",
+    "type": "block",
+    "source": "blocks/code-particle-assemble/index.html",
+    "upstream": "registry/blocks/code-particle-assemble",
+    "title": "Code Particle Assemble",
+    "description": "Thousands of GPU points scatter through space and fly to the exact glyph pixels of the code, resolving into readable syntax-highlighted text — a particle system, not a token tween.",
+    "width": 1920,
+    "height": 1080,
+    "duration": 8.0,
+    "status": "browser-verified",
+    "ru_title": "Сборка текста из частиц",
+    "kind": "WebGL / Three.js",
+    "preview": [
+      {
+        "file": "proof/code-particle-assemble-0.jpg",
+        "time": 1.76
+      },
+      {
+        "file": "proof/code-particle-assemble-1.jpg",
+        "time": 5.6
+      }
+    ],
+    "mean_frame_difference": 8.82
+  },
+  {
+    "id": "gallery-tunnel",
+    "type": "block",
+    "source": "blocks/gallery-tunnel/index.html",
+    "upstream": "registry/blocks/gallery-tunnel",
+    "title": "Gallery Tunnel",
+    "description": "An infinite corridor of panels: a square tunnel receding to a vanishing point, its floor, ceiling and walls tiled with saturated colour slabs and caller-supplied images that swell toward camera and exit past you, the far end dissolving into fog.",
+    "width": 1920,
+    "height": 1080,
+    "duration": 12.0,
+    "status": "browser-verified",
+    "ru_title": "Пролёт через 3D-туннель",
+    "kind": "WebGL / Three.js",
+    "preview": [
+      {
+        "file": "proof/gallery-tunnel-0.jpg",
+        "time": 2.64
+      },
+      {
+        "file": "proof/gallery-tunnel-1.jpg",
+        "time": 8.4
+      }
+    ],
+    "mean_frame_difference": 39.17
+  },
+  {
+    "id": "glass-hero",
+    "type": "block",
+    "source": "blocks/glass-hero/index.html",
+    "upstream": "registry/blocks/glass-hero",
+    "title": "Glass Hero",
+    "description": "A solid glass object rises in front of a giant headline and keeps turning, so the type bends and splits into colour through it.",
+    "width": 1920,
+    "height": 1080,
+    "duration": 5.0,
+    "status": "browser-verified",
+    "ru_title": "Стеклянная линза и типографика",
+    "kind": "WebGL / Three.js",
+    "preview": [
+      {
+        "file": "proof/glass-hero-0.jpg",
+        "time": 1.1
+      },
+      {
+        "file": "proof/glass-hero-1.jpg",
+        "time": 3.5
+      }
+    ],
+    "mean_frame_difference": 2.99
+  },
+  {
+    "id": "transitions-3d",
+    "type": "block",
+    "source": "blocks/transitions-3d/index.html",
+    "upstream": "registry/blocks/transitions-3d",
+    "title": "3D Transitions",
+    "description": "Showcase of 3D perspective flip and rotate transitions",
+    "width": 1920,
+    "height": 1080,
+    "duration": 9.5,
+    "status": "browser-verified",
+    "ru_title": "3D-переворот и переходы",
+    "kind": "Animation / perspective",
+    "preview": [
+      {
+        "file": "proof/transitions-3d-0.jpg",
+        "time": 3.2
+      },
+      {
+        "file": "proof/transitions-3d-1.jpg",
+        "time": 5.2
+      }
+    ],
+    "mean_frame_difference": 105.35
+  },
+  {
+    "id": "cuboid-carousel",
+    "type": "block",
+    "source": "blocks/cuboid-carousel/index.html",
+    "upstream": "registry/blocks/cuboid-carousel",
+    "title": "Cuboid Carousel",
+    "description": "A chain of bevelled cuboids rides a travelling wave as a content carousel.",
+    "width": 1920,
+    "height": 1080,
+    "duration": 6.666666666666667,
+    "status": "browser-verified",
+    "ru_title": "Карусель объёмных кубов",
+    "kind": "WebGL / Three.js",
+    "preview": [
+      {
+        "file": "proof/cuboid-carousel-0.jpg",
+        "time": 1.47
+      },
+      {
+        "file": "proof/cuboid-carousel-1.jpg",
+        "time": 4.67
+      }
+    ],
+    "mean_frame_difference": 13.26
+  },
+  {
+    "id": "orbit-card",
+    "type": "block",
+    "source": "blocks/orbit-card/index.html",
+    "upstream": "registry/blocks/orbit-card",
+    "title": "Orbit Card",
+    "description": "A single feature card orbits a dot sphere on approved Blender camera motion.",
+    "width": 1920,
+    "height": 1080,
+    "duration": 10.0,
+    "status": "browser-verified",
+    "ru_title": "Орбита вокруг сферической сцены",
+    "kind": "WebGL / Three.js",
+    "preview": [
+      {
+        "file": "proof/orbit-card-0.jpg",
+        "time": 2.2
+      },
+      {
+        "file": "proof/orbit-card-1.jpg",
+        "time": 7
+      }
+    ],
+    "mean_frame_difference": 2.17
+  },
+  {
+    "id": "three-orbiting-cards",
+    "title": "Three Orbiting Cards",
+    "description": "A Three.js-powered orbit scene driven by a paused GSAP timeline for deterministic renders.",
+    "type": "component",
+    "source": "components/three-orbiting-cards/index.html",
+    "snippet": "components/three-orbiting-cards/three-orbiting-cards.html",
+    "upstream": "registry/components/three-orbiting-cards",
+    "width": 1920,
+    "height": 1080,
+    "duration": 5.0,
+    "portrait_adapted": false,
+    "status": "browser-verified",
+    "ru_title": "Вращающиеся 3D-карточки",
+    "kind": "WebGL / Three.js",
+    "preview": [
+      {
+        "file": "proof/three-orbiting-cards-0.jpg",
+        "time": 1.1
+      },
+      {
+        "file": "proof/three-orbiting-cards-1.jpg",
+        "time": 3.5
+      }
+    ],
+    "mean_frame_difference": 18.84
+  },
+  {
+    "id": "camera-rig-depth-stack",
+    "title": "Camera Rig Depth Stack",
+    "description": "A 3D camera-rig-style card stack with depth, parallax, and focus shift.",
+    "type": "component",
+    "source": "components/camera-rig-depth-stack/index.html",
+    "snippet": "components/camera-rig-depth-stack/camera-rig-depth-stack.html",
+    "upstream": "registry/components/camera-rig-depth-stack",
+    "width": 1920,
+    "height": 1080,
+    "duration": 5.0,
+    "portrait_adapted": false,
+    "status": "browser-verified",
+    "ru_title": "Параллакс и смена фокуса",
+    "kind": "Animation / perspective",
+    "preview": [
+      {
+        "file": "proof/camera-rig-depth-stack-0.jpg",
+        "time": 1.1
+      },
+      {
+        "file": "proof/camera-rig-depth-stack-1.jpg",
+        "time": 3.5
+      }
+    ],
+    "mean_frame_difference": 5.17
+  },
+  {
+    "id": "caption-camera-follow",
+    "title": "Camera Follow Captions",
+    "description": "One sentence written across a world far larger than the frame. Each word is sized against everything already written, so the block grows geometrically and the camera pulls back at a steady rate to keep landing the new word at the same size. Old words stay lit and simply become small.",
+    "type": "component",
+    "source": "components/caption-camera-follow/index.html",
+    "snippet": "components/caption-camera-follow/caption-camera-follow.html",
+    "upstream": "registry/components/caption-camera-follow",
+    "width": 1080,
+    "height": 1920,
+    "duration": 9.0,
+    "portrait_adapted": true,
+    "status": "browser-verified",
+    "ru_title": "Камера следует за словами",
+    "kind": "Animation / perspective",
+    "preview": [
+      {
+        "file": "proof/caption-camera-follow-0.jpg",
+        "time": 1.98
+      },
+      {
+        "file": "proof/caption-camera-follow-1.jpg",
+        "time": 6.3
+      }
+    ],
+    "mean_frame_difference": 27.07
+  },
+  {
+    "id": "caption-parallax-layers",
+    "title": "Parallax Layers",
+    "description": "Behind-subject 3D text layering with vertical stretch effect",
+    "type": "component",
+    "source": "components/caption-parallax-layers/index.html",
+    "snippet": "components/caption-parallax-layers/caption-parallax-layers.html",
+    "upstream": "registry/components/caption-parallax-layers",
+    "width": 1920,
+    "height": 1080,
+    "duration": 8.0,
+    "portrait_adapted": false,
+    "status": "browser-verified",
+    "ru_title": "Многослойные титры",
+    "kind": "Animation / perspective",
+    "preview": [
+      {
+        "file": "proof/caption-parallax-layers-0.jpg",
+        "time": 1.76
+      },
+      {
+        "file": "proof/caption-parallax-layers-1.jpg",
+        "time": 5.6
+      }
+    ],
+    "mean_frame_difference": 14.22
+  },
+  {
+    "id": "caption-particle-burst",
+    "title": "Particle Burst",
+    "description": "Keyword words trigger colored particle explosions",
+    "type": "component",
+    "source": "components/caption-particle-burst/index.html",
+    "snippet": "components/caption-particle-burst/caption-particle-burst.html",
+    "upstream": "registry/components/caption-particle-burst",
+    "width": 1920,
+    "height": 1080,
+    "duration": 8.0,
+    "portrait_adapted": false,
+    "status": "browser-verified",
+    "ru_title": "Частицы из ключевых слов",
+    "kind": "Animation / perspective",
+    "preview": [
+      {
+        "file": "proof/caption-particle-burst-0.jpg",
+        "time": 1
+      },
+      {
+        "file": "proof/caption-particle-burst-1.jpg",
+        "time": 1.76
+      }
+    ],
+    "mean_frame_difference": 3.94
+  },
+  {
+    "id": "locked-nucleus-orbit",
+    "title": "Locked Nucleus Orbit",
+    "description": "A fixed center nucleus anchors deterministic satellite orbits that settle into a composed lockup.",
+    "type": "component",
+    "source": "components/locked-nucleus-orbit/index.html",
+    "snippet": "components/locked-nucleus-orbit/locked-nucleus-orbit.html",
+    "upstream": "registry/components/locked-nucleus-orbit",
+    "width": 1080,
+    "height": 1920,
+    "duration": 4.0,
+    "portrait_adapted": true,
+    "status": "browser-verified",
+    "ru_title": "Орбита с фиксированным центром",
+    "kind": "Animation / perspective",
+    "preview": [
+      {
+        "file": "proof/locked-nucleus-orbit-0.jpg",
+        "time": 0.88
+      },
+      {
+        "file": "proof/locked-nucleus-orbit-1.jpg",
+        "time": 2.8
+      }
+    ],
+    "mean_frame_difference": 1.25
+  },
+  {
+    "id": "multi-device-splay",
+    "title": "Multi Device Splay",
+    "description": "Phone, tablet, and desktop product mockups fan from a centered stack into a proud splayed arrangement with a subtle idle float.",
+    "type": "component",
+    "source": "components/multi-device-splay/index.html",
+    "snippet": "components/multi-device-splay/multi-device-splay.html",
+    "upstream": "registry/components/multi-device-splay",
+    "width": 1080,
+    "height": 1920,
+    "duration": 4.5,
+    "portrait_adapted": true,
+    "status": "browser-verified",
+    "ru_title": "Раскрытие телефона, планшета и ПК",
+    "kind": "Animation / perspective",
+    "preview": [
+      {
+        "file": "proof/multi-device-splay-0.jpg",
+        "time": 0.99
+      },
+      {
+        "file": "proof/multi-device-splay-1.jpg",
+        "time": 3.15
+      }
+    ],
+    "mean_frame_difference": 5.54
+  },
+  {
+    "id": "parallax-device-dive",
+    "title": "Parallax Device Dive",
+    "description": "A canonical phone rises into view before the camera pushes through its screen and layered app UI expands to fill the frame.",
+    "type": "component",
+    "source": "components/parallax-device-dive/index.html",
+    "snippet": "components/parallax-device-dive/parallax-device-dive.html",
+    "upstream": "registry/components/parallax-device-dive",
+    "width": 1080,
+    "height": 1920,
+    "duration": 4.5,
+    "portrait_adapted": true,
+    "status": "browser-verified",
+    "ru_title": "Камера ныряет в экран",
+    "kind": "Animation / perspective",
+    "preview": [
+      {
+        "file": "proof/parallax-device-dive-0.jpg",
+        "time": 0.99
+      },
+      {
+        "file": "proof/parallax-device-dive-1.jpg",
+        "time": 3.15
+      }
+    ],
+    "mean_frame_difference": 1.05
+  },
+  {
+    "id": "parallax-unzoom",
+    "title": "Parallax Unzoom",
+    "description": "Reveal transition — focus card scales down from full frame as siblings parallax in to form a grid (reverse of parallax-zoom)",
+    "type": "component",
+    "source": "components/parallax-unzoom/index.html",
+    "snippet": "components/parallax-unzoom/parallax-unzoom.html",
+    "upstream": "registry/components/parallax-unzoom",
+    "width": 1920,
+    "height": 1080,
+    "duration": 3.76,
+    "portrait_adapted": false,
+    "status": "browser-verified",
+    "ru_title": "Отлет камеры в сетку",
+    "kind": "Animation / perspective",
+    "preview": [
+      {
+        "file": "proof/parallax-unzoom-0.jpg",
+        "time": 1.32
+      },
+      {
+        "file": "proof/parallax-unzoom-1.jpg",
+        "time": 4.2
+      }
+    ],
+    "mean_frame_difference": 86.26
+  },
+  {
+    "id": "perspective-marquee",
+    "title": "Perspective Marquee",
+    "description": "A 3D tilted marquee with depth feel as items roll toward the horizon.",
+    "type": "component",
+    "source": "components/perspective-marquee/index.html",
+    "snippet": "components/perspective-marquee/perspective-marquee.html",
+    "upstream": "registry/components/perspective-marquee",
+    "width": 1920,
+    "height": 1080,
+    "duration": 5.0,
+    "portrait_adapted": false,
+    "status": "browser-verified",
+    "ru_title": "Типографика в перспективе",
+    "kind": "Animation / perspective",
+    "preview": [
+      {
+        "file": "proof/perspective-marquee-0.jpg",
+        "time": 1.1
+      },
+      {
+        "file": "proof/perspective-marquee-1.jpg",
+        "time": 3.5
+      }
+    ],
+    "mean_frame_difference": 12.65
+  },
+  {
+    "id": "particle-text-dissolve",
+    "title": "Particle Text Dissolve",
+    "description": "Text assembles from a seeded particle cloud (or dissolves into it): per-particle targets sampled once from the rendered text bitmap at mount, table-driven particles, zero per-particle tweens, one onUpdate painter.",
+    "type": "component",
+    "source": "components/particle-text-dissolve/index.html",
+    "snippet": "components/particle-text-dissolve/particle-text-dissolve.html",
+    "upstream": "registry/components/particle-text-dissolve",
+    "width": 1080,
+    "height": 1920,
+    "duration": 4.0,
+    "portrait_adapted": true,
+    "status": "browser-verified",
+    "ru_title": "Распад текста на частицы",
+    "kind": "Animation / perspective",
+    "preview": [
+      {
+        "file": "proof/particle-text-dissolve-0.jpg",
+        "time": 0.88
+      },
+      {
+        "file": "proof/particle-text-dissolve-1.jpg",
+        "time": 2.8
+      }
+    ],
+    "mean_frame_difference": 5.81
+  },
+  {
+    "id": "gallery-tunnel-portrait",
+    "type": "block",
+    "source": "blocks/gallery-tunnel/portrait.html",
+    "upstream": "registry/blocks/gallery-tunnel",
+    "title": "Gallery Tunnel",
+    "description": "An infinite corridor of panels: a square tunnel receding to a vanishing point, its floor, ceiling and walls tiled with saturated colour slabs and caller-supplied images that swell toward camera and exit past you, the far end dissolving into fog.",
+    "width": 1080,
+    "height": 1920,
+    "duration": 12.0,
+    "status": "browser-verified",
+    "portrait_adapted": true,
+    "ru_title": "Пролёт через 3D-туннель · 9:16",
+    "kind": "WebGL / Three.js",
+    "preview": [
+      {
+        "file": "proof/gallery-tunnel-portrait-0.jpg",
+        "time": 2.64
+      },
+      {
+        "file": "proof/gallery-tunnel-portrait-1.jpg",
+        "time": 8.4
+      }
+    ],
+    "mean_frame_difference": 43.0
+  },
+  {
+    "id": "code-3d-extrude-portrait",
+    "type": "block",
+    "source": "blocks/code-3d-extrude/portrait.html",
+    "upstream": "registry/blocks/code-3d-extrude",
+    "title": "Code 3D Extrude",
+    "description": "Syntax-highlighted code on a lit, beveled 3D slab that rotates through real space and settles to a readable rest — true WebGL depth and lighting, not a 2D transform.",
+    "width": 1080,
+    "height": 1920,
+    "duration": 8.0,
+    "status": "browser-verified",
+    "portrait_adapted": true,
+    "ru_title": "Объёмный поворот панели · 9:16",
+    "kind": "WebGL / Three.js",
+    "preview": [
+      {
+        "file": "proof/code-3d-extrude-portrait-0.jpg",
+        "time": 1.76
+      },
+      {
+        "file": "proof/code-3d-extrude-portrait-1.jpg",
+        "time": 5.6
+      }
+    ],
+    "mean_frame_difference": 1.95
+  },
+  {
+    "id": "code-particle-assemble-portrait",
+    "type": "block",
+    "source": "blocks/code-particle-assemble/portrait.html",
+    "upstream": "registry/blocks/code-particle-assemble",
+    "title": "Code Particle Assemble",
+    "description": "Thousands of GPU points scatter through space and fly to the exact glyph pixels of the code, resolving into readable syntax-highlighted text — a particle system, not a token tween.",
+    "width": 1080,
+    "height": 1920,
+    "duration": 8.0,
+    "status": "browser-verified",
+    "portrait_adapted": true,
+    "ru_title": "Сборка текста из частиц · 9:16",
+    "kind": "WebGL / Three.js",
+    "preview": [
+      {
+        "file": "proof/code-particle-assemble-portrait-0.jpg",
+        "time": 1.76
+      },
+      {
+        "file": "proof/code-particle-assemble-portrait-1.jpg",
+        "time": 5.6
+      }
+    ],
+    "mean_frame_difference": 3.91
+  },
+  {
+    "id": "glass-hero-portrait",
+    "type": "block",
+    "source": "blocks/glass-hero/portrait.html",
+    "upstream": "registry/blocks/glass-hero",
+    "title": "Glass Hero",
+    "description": "A solid glass object rises in front of a giant headline and keeps turning, so the type bends and splits into colour through it.",
+    "width": 1080,
+    "height": 1920,
+    "duration": 5.0,
+    "status": "browser-verified",
+    "portrait_adapted": true,
+    "ru_title": "Стеклянная линза и типографика · 9:16",
+    "kind": "WebGL / Three.js",
+    "preview": [
+      {
+        "file": "proof/glass-hero-portrait-0.jpg",
+        "time": 1.1
+      },
+      {
+        "file": "proof/glass-hero-portrait-1.jpg",
+        "time": 3.5
+      }
+    ],
+    "mean_frame_difference": 5.24
+  },
+  {
+    "id": "glass-shard-title",
+    "title": "Glass Shard Title",
+    "description": "Glass shards fly in through fog and tile themselves into the headline.",
+    "type": "block",
+    "source": "blocks/glass-shard-title/index.html",
+    "upstream": "registry/blocks/glass-shard-title",
+    "width": 1920,
+    "height": 1080,
+    "duration": 9,
+    "status": "browser-verified",
+    "ru_title": "Стекло собирается в заголовок",
+    "kind": "WebGL / Three.js",
+    "preview": [
+      {
+        "file": "proof/glass-shard-title-0.jpg",
+        "time": 1.4
+      },
+      {
+        "file": "proof/glass-shard-title-1.jpg",
+        "time": 3.5
+      }
+    ],
+    "mean_frame_difference": 16.31
+  },
+  {
+    "id": "glass-shard-title-portrait",
+    "title": "Glass Shard Title",
+    "description": "Glass shards fly in through fog and tile themselves into the headline.",
+    "type": "block",
+    "source": "blocks/glass-shard-title/portrait.html",
+    "upstream": "registry/blocks/glass-shard-title",
+    "width": 1080,
+    "height": 1920,
+    "duration": 9,
+    "status": "browser-verified",
+    "portrait_adapted": true,
+    "ru_title": "Стекло собирается в заголовок · 9:16",
+    "kind": "WebGL / Three.js",
+    "preview": [
+      {
+        "file": "proof/glass-shard-title-portrait-0.jpg",
+        "time": 1.4
+      },
+      {
+        "file": "proof/glass-shard-title-portrait-1.jpg",
+        "time": 3.5
+      }
+    ],
+    "mean_frame_difference": 2.84
+  }
+]

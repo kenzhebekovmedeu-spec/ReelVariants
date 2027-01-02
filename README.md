@@ -4,6 +4,16 @@
 
 ReelVariants is an open-source local editing toolkit and Agent Skill. Give it your own footage or an authorized source link; the agent reviews the speech, proposes real rendered templates, follows your selection and assembles different short-form edits. It preserves narration, cuts filler, fills a vertical canvas and exports checked MP4s. No second paid service is required.
 
+## v0.10 - Optional 3D Motion Library
+
+Install 25 editable and browser-verified motion source variants, including 10 native portrait examples and 13 WebGL variants. The optional pack covers 3D camera fly-throughs, glass shards and refraction, rotating cards, code extrusions, device dives, particles and perspective transitions. Source from the pinned official HyperFrames registry, with independent portrait adaptations and actual preview frames. No extra subscription is required; the default Studio engine still has no browser dependency.
+
+```sh
+python reelvariants/scripts/motion3d.py --install
+```
+
+Select through the local gallery, then render the actual customized scene with the included silent renderer or your compatible editor. These are reusable inserts, not 25 additional complete montage styles. [Motion3D guide](reelvariants/references/motion3d.md).
+
 ## v0.9 - Expert Motion + editorial review
 
 | Expert Motion / Interface |

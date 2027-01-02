@@ -1,0 +1,146 @@
+{
+  "upstream_commit": "dd3cad82e8b3625393120dd23892e1a701e5acb1",
+  "files": [
+    {
+      "path": "runtime/gsap-3.14.2.min.js",
+      "url": "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js",
+      "sha256": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280"
+    },
+    {
+      "path": "runtime/gsap-3.15.0.min.js",
+      "url": "https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js",
+      "sha256": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    {
+      "path": "runtime/three-0.147.min.js",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js",
+      "sha256": "f34446bf875b5fb0dcd93819ffe1d9e182d46634ee855f5d904c6c4ac7cdbc95"
+    },
+    {
+      "path": "runtime/three184/three.module.js",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
+      "sha256": "61134198639a10885daf893fb29669ca26386e2a4cde76e8399f51e329f741f2"
+    },
+    {
+      "path": "runtime/three184/three.core.js",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.core.js",
+      "sha256": "368dc78835287709a48939e8eb9a7a61d0732098bdf916e56840d458aae9ccf3"
+    },
+    {
+      "path": "runtime/d3-delaunay-6.0.4.min.js",
+      "url": "https://cdn.jsdelivr.net/npm/d3-delaunay@6.0.4/dist/d3-delaunay.min.js",
+      "sha256": "efc726aa8aea0897f6dda19874709d09fd791781208ed5847ef1fd36f9886b18"
+    },
+    {
+      "path": "D3-DELAUNAY-LICENSE.txt",
+      "url": "https://cdn.jsdelivr.net/npm/d3-delaunay@6.0.4/LICENSE",
+      "sha256": "582c3022bd01942336095f92b58a90b1be624dc547d987555c6c956512dd24c1"
+    },
+    {
+      "path": "blocks/cuboid-carousel/assets/cuboid-motion.js",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry/blocks/cuboid-carousel/assets/cuboid-motion.js",
+      "sha256": "84c56fef029f5b8cd0886f56fafd7152fcc4011f75f7c4bdd192961e1afb6577"
+    },
+    {
+      "path": "blocks/cuboid-carousel/assets/gsap-3.14.2.min.js",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry/blocks/cuboid-carousel/assets/gsap-3.14.2.min.js",
+      "sha256": "7b2c91e3bff9022bef50054413b365a945c93f87285dcf8bdfb92076c4c56304"
+    },
+    {
+      "path": "blocks/cuboid-carousel/assets/three.core.min.js",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry/blocks/cuboid-carousel/assets/three.core.min.js",
+      "sha256": "5881a55b70ae9082f2f8253138c9f484b024a1f6ab2cfadc87af4673481efa13"
+    },
+    {
+      "path": "blocks/cuboid-carousel/assets/three.module.min.js",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry/blocks/cuboid-carousel/assets/three.module.min.js",
+      "sha256": "1897d797c460a9c2d53468f5ccc92473182d81de7d186ac22ed24d36a9b3f3c7"
+    },
+    {
+      "path": "blocks/cuboid-carousel/assets/addons/environments/RoomEnvironment.js",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry/blocks/cuboid-carousel/assets/addons/environments/RoomEnvironment.js",
+      "sha256": "f89d80912785b14e5e9979162e5ea8ed7e11ecf2bf51e5a8e845c535bff8ff59"
+    },
+    {
+      "path": "blocks/cuboid-carousel/assets/addons/utils/BufferGeometryUtils.js",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry/blocks/cuboid-carousel/assets/addons/utils/BufferGeometryUtils.js",
+      "sha256": "38a81e5b0f5638687fbc1ff7e4e9a45d8ab8cd59b0a70a3b423bbb5ee326bf72"
+    },
+    {
+      "path": "blocks/orbit-card/assets/archivo-regular.ttf",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry/blocks/orbit-card/assets/archivo-regular.ttf",
+      "sha256": "01170409e32e22123a354fbaa7dcb5ca5300790bb77c05d569ec8fdc394e78c9"
+    },
+    {
+      "path": "blocks/orbit-card/assets/archivo-semibold.ttf",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry/blocks/orbit-card/assets/archivo-semibold.ttf",
+      "sha256": "f3a513d89abf3bf1d5aa906b15f21eefe7a7c98a6cf6463929a0a4032639d264"
+    },
+    {
+      "path": "blocks/orbit-card/assets/gsap-3.14.2.min.js",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry/blocks/orbit-card/assets/gsap-3.14.2.min.js",
+      "sha256": "7b2c91e3bff9022bef50054413b365a945c93f87285dcf8bdfb92076c4c56304"
+    },
+    {
+      "path": "blocks/orbit-card/assets/orbit-motion.js",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry/blocks/orbit-card/assets/orbit-motion.js",
+      "sha256": "a9aa66fd5bb2b41c5f32d7cf4cf7ecd03008e93f9d794157944955e913af0e47"
+    },
+    {
+      "path": "blocks/orbit-card/assets/orbit-scene.js",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry/blocks/orbit-card/assets/orbit-scene.js",
+      "sha256": "18fb5c6459a3d7c30711928a92c39a76cad91f9e07180260a648a8b0c95c351f"
+    },
+    {
+      "path": "blocks/orbit-card/assets/three.core.min.js",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry/blocks/orbit-card/assets/three.core.min.js",
+      "sha256": "5881a55b70ae9082f2f8253138c9f484b024a1f6ab2cfadc87af4673481efa13"
+    },
+    {
+      "path": "blocks/orbit-card/assets/three.module.min.js",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry/blocks/orbit-card/assets/three.module.min.js",
+      "sha256": "1897d797c460a9c2d53468f5ccc92473182d81de7d186ac22ed24d36a9b3f3c7"
+    },
+    {
+      "path": "blocks/glass-shard-title/assets/ferndale_studio_01_1k.hdr",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry/blocks/glass-shard-title/assets/ferndale_studio_01_1k.hdr",
+      "sha256": "e76abcf0e02675ec3ec49a608e94742f1e9cb47069f99a31cc95233d29ca2745"
+    },
+    {
+      "path": "blocks/glass-shard-title/assets/glass-main-portrait.js",
+      "derive_from": "blocks/glass-shard-title/assets/glass-main.js",
+      "transform": "shard-portrait",
+      "sha256": "60c181bd227b8099e3ad3304d2fe341cb2db319a2abd12556b30d1e717317023"
+    },
+    {
+      "path": "blocks/glass-shard-title/assets/glass-main.js",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry/blocks/glass-shard-title/assets/glass-main.js",
+      "sha256": "6d411a955eaee6a0fd26a77e84411e1dcb2a01c7b87bbcb3e87354d652f09a52"
+    },
+    {
+      "path": "blocks/glass-shard-title/assets/matcap-1.png",
+      "url": "https://static.heygen.ai/hyperframes-oss/registry-assets/8a4ba0deaf2bafb4.png",
+      "sha256": "8a4ba0deaf2bafb4ffe60d5685850b6b9174e58ce6cfd29bf026e060812961a0"
+    },
+    {
+      "path": "blocks/glass-shard-title/assets/fonts/cormorant-garamond.woff2",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry/blocks/glass-shard-title/assets/fonts/cormorant-garamond.woff2",
+      "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235"
+    },
+    {
+      "path": "blocks/glass-shard-title/assets/fonts/Geist-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry/blocks/glass-shard-title/assets/fonts/Geist-Bold.ttf",
+      "sha256": "f032f37d12e82a37977fd1159c01e1a14415672244d2e6865d57e28c74886d03"
+    },
+    {
+      "path": "blocks/glass-shard-title/assets/fonts/Geist-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry/blocks/glass-shard-title/assets/fonts/Geist-Regular.ttf",
+      "sha256": "09af32bab931f1ccc6e4776c5c39c8ea6c0d59b096f6f6c2959b1fdf18df0901"
+    },
+    {
+      "path": "blocks/glass-shard-title/assets/fonts/Geist-SemiBold.ttf",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/dd3cad82e8b3625393120dd23892e1a701e5acb1/registry/blocks/glass-shard-title/assets/fonts/Geist-SemiBold.ttf",
+      "sha256": "4c11a19d17e7a608f797e6a7e1f266778cc75510861f61063acaa2c0dec7c906"
+    }
+  ]
+}
