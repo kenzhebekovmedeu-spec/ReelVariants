@@ -115,7 +115,7 @@ Attach your local source and invoke:
 
 > $reelvariants
 
-The skill analyzes the actual source, provides a gallery of rendered templates and waits for a choice. You can also explicitly select a template or ask for automatic selection. Choose an ID or tell the agent which illustration style you prefer; it plans the cuts and scenes, then renders the final MP4s into a dedicated Desktop/ReelVariants Exports folder.
+For an audio-only source, the skill defaults to Lucid Voice Motion and authors a visual plan from the actual narration. For creative edits of video footage, it provides a gallery of rendered templates and waits for a choice unless you name a style or request automatic selection. The agent applies [editorial retention principles](reelvariants/references/editorial-retention.md) to plan honest hooks, evidence and payoffs, then renders the final MP4s into a dedicated Desktop/ReelVariants Exports folder.
 
 The default Studio workflow requires Python 3.10+, Pillow (lightweight local dependency), FFmpeg with libass/libx264, ffprobe and ordinary Unicode fonts (Arial/Georgia or DejaVu). `uv run --no-project --with pillow python ...` isolates the dependency if uv is installed. No API key, additional subscription, GPU, soundtrack download or external template file required. Your coding agent may have its own usage limits.
 
